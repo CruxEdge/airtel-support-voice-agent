@@ -10,7 +10,7 @@
 | Languages | Switching | Requested or auto detected |
 | Languages | Keywords | Airtel, Xstream, Fiber, Tara, Rohit Kumar, Sneha Patel, Kiran Rao, Koramangala, Powai, Saket, pincode, router |
 | LLM | Model | Fast small model, temperature 0.2, 300 tokens |
-| Engine | Endpointing / linear delay | 250 ms / 400 ms |
+| Engine | Endpointing / linear delay | 700 ms / 400 ms (250 ms cut callers off mid-number) |
 | Engine | Words before interruption | 2 |
 | Engine | User online check | After 8 seconds. EN: Are you still there? HI: क्या आप line पर हैं? |
 | Call | Hang up on silence | 30 seconds, so a caller can check the cable |
