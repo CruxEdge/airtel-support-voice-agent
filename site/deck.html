@@ -1,90 +1,165 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Airtel internet support voice agent: pitch</title>
+<title>Tara: Airtel internet support pitch</title>
 <style>
+@font-face{font-family:Sofia;src:url(fonts/sofia-sans-condensed-latin-wght-normal.woff2);font-weight:1 1000}
+@font-face{font-family:Sofia;src:url(fonts/sofia-sans-condensed-latin-ext-wght-normal.woff2);font-weight:1 1000;unicode-range:U+0100-02BA,U+20A0-20AB,U+20AD-20C0}
+@font-face{font-family:Instrument;src:url(fonts/instrument-sans-latin-wght-normal.woff2);font-weight:400 700}
+@font-face{font-family:Instrument;src:url(fonts/instrument-sans-latin-ext-wght-normal.woff2);font-weight:400 700;unicode-range:U+0100-02BA,U+20A0-20AB,U+20AD-20C0}
 @page{size:1280px 720px;margin:0}
+:root{--red:#d3122a;--deep:#8f0a1b;--ink:#17110f;--soft:#625855;--line:#dcd5d2;--wash:#f6f1ef}
 *{box-sizing:border-box;margin:0}
-body{font:22px/1.45 Inter,-apple-system,"Segoe UI",sans-serif;color:#1d1a1a;background:#ddd6d2;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-section{width:1280px;height:720px;margin:0 auto 24px;padding:56px 72px 48px;background:#fbf8f6;display:flex;flex-direction:column;position:relative;break-after:page;overflow:hidden}
-h1{font-size:60px;line-height:1.08;letter-spacing:-1.5px;max-width:960px}
-h2{font-size:38px;line-height:1.18;letter-spacing:-.7px;max-width:1080px;margin-bottom:32px}
-p{max-width:980px}.src{margin-top:auto;font-size:15px;line-height:1.4;color:#6a605d;max-width:1060px}
-.src a,a{color:#a3121c}.num{position:absolute;right:72px;bottom:46px;font-size:15px;color:#6a605d}
-.dark{background:#7d0f18;color:#fff}.dark a,.dark .src,.dark .num{color:#f6dcd9}
-.cols{display:grid;gap:40px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}
-h3{font-size:22px;margin-bottom:8px}.big{font-size:54px;font-weight:700;letter-spacing:-1.5px;line-height:1.1;color:#a3121c}
-ul{padding-left:22px}li{margin-bottom:10px}
-table{border-collapse:collapse;width:100%;font-size:20px}th,td{text-align:left;padding:11px 16px 11px 0;border-bottom:1px solid #d9cfcb;vertical-align:top}th{font-size:17px;color:#6a605d;font-weight:600}
-.r{text-align:right}.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:26px}
-.n{background:#fff;border:2px solid #1d1a1a;border-radius:8px;padding:12px;font-size:17px;line-height:1.3;min-height:92px;position:relative}
-.flow .n:not(:last-child):after{content:"→";position:absolute;right:-24px;top:30px;font-size:20px}
-.gate{background:#7d0f18;color:#fff;border-color:#7d0f18}.flow .gate:after{color:#1d1a1a}.tbd{color:#a3121c;font-weight:600}
-@media screen and (max-width:1280px){section{zoom:calc(100vw/1280px)}}
+html{background:#2a2220}
+body{font:24px/1.4 Instrument,"Segoe UI",sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section{width:1280px;height:720px;margin:0 auto;padding:60px 72px 44px;background:#fff;display:flex;flex-direction:column;position:relative;break-after:page;overflow:hidden}
+section:last-of-type{break-after:auto}
+h1,h2,.big,.mid{font-family:Sofia,"Arial Narrow",sans-serif;font-weight:800;line-height:1;letter-spacing:-.01em}
+h1{font-size:104px;max-width:640px}
+h2{font-size:60px;max-width:1120px;margin-bottom:40px;text-wrap:balance}
+h3{font-size:24px;margin-bottom:12px}
+.big{font-size:112px;color:var(--red)}.mid{font-size:64px;color:var(--red)}
+.src{margin-top:auto;padding-right:70px;font-size:15px;line-height:1.4;color:var(--soft)}
+a{color:var(--red)}.no{position:absolute;right:72px;bottom:44px;font-size:15px;color:var(--soft)}
+.red{background:var(--red);color:#fff}.red a,.red .src,.red .no{color:#fff}
+.g{display:grid;gap:48px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+ul{list-style:none;padding:0}li{padding:13px 0;border-top:1px solid var(--line)}.red li{border-color:#ffffff66}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:14px 20px 14px 0;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:18px;color:var(--soft);font-weight:500;border:0;padding-block:0 10px}
+.art{position:absolute;right:0;top:0;height:720px}
+
+.sum{display:grid;grid-template-columns:auto 70px auto 70px auto;align-items:start;justify-content:space-between}
+.sum .op{font:800 80px/1 Sofia,sans-serif;color:var(--soft);text-align:center;padding-top:14px}
+.sum p{margin-top:10px;max-width:290px}
+
+.path{display:grid;grid-template-columns:repeat(4,1fr);position:relative;gap:28px;margin-top:6px}
+.path:before{content:"";position:absolute;left:0;right:-72px;top:22px;height:10px;background:var(--red)}
+.path>div{position:relative;padding-top:72px}
+.path>div:before{content:"";position:absolute;left:0;top:5px;width:44px;height:44px;border-radius:50%;background:#fff;border:10px solid var(--red)}
+.path b{display:block;font:800 38px/1 Sofia,sans-serif}.path small{display:block;font-size:19px;color:var(--soft);margin:8px 0 22px;min-height:54px}
+.exit{background:var(--wash);padding:18px 20px;font-size:20px;line-height:1.35;min-height:156px}.exit i{display:block;font-style:normal;font-weight:700;color:var(--red);margin-bottom:4px}
+.end{display:flex;gap:24px;align-items:center;background:var(--ink);color:#fff;margin-top:26px;padding:20px 26px;font-size:22px}
+.end b{font:800 32px/1 Sofia,sans-serif;white-space:nowrap}
+
+.box{padding:24px 26px;background:var(--wash);min-height:158px}.box b{display:block;font:800 36px/1 Sofia,sans-serif;margin-bottom:10px}
+.box p{font-size:20px;line-height:1.35}.box.on{background:var(--red);color:#fff}
+.loop{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:center}
+.loop>svg,.down svg{display:block;margin:auto}.down{height:48px;padding:8px 0}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}.tools div{background:var(--ink);color:#fff;padding:18px 20px;font-size:19px;line-height:1.3}.tools b{display:block;font:800 28px/1 Sofia,sans-serif;margin-bottom:6px}
+
+.bar{display:grid;grid-template-columns:150px 1fr;align-items:center;margin-bottom:16px}
+.bar>div{display:flex}.bar span{height:78px;display:flex;align-items:center;padding-left:18px;color:#fff;font-weight:600;font-size:21px;white-space:nowrap}
+.who{background:var(--ink)}.ai{background:var(--red)}
+.bar em{font:800 40px/78px Sofia,sans-serif;padding-left:18px;white-space:nowrap}
+
+.weeks{display:grid;grid-template-columns:1fr 2fr 1fr;gap:4px;margin-bottom:36px}
+.weeks div{background:var(--deep);padding:18px 22px;font-size:21px;line-height:1.3}.weeks b{display:block;font:800 32px/1 Sofia,sans-serif;margin-bottom:6px}
 </style></head><body>
 
-<section class="dark"><p style="margin-top:110px;margin-bottom:22px">Voice agent pitch to the head of customer support</p>
-<h1>Answer every “my internet is not working” call, and know why it stopped</h1>
-<p style="margin-top:30px">Airtel internet support. Inbound, in English and Hindi.</p>
-<p class="src">Akshat Gurnani, Section B. Mesa School, 23 December 2026. Student case study on a mock API and mock data. Not affiliated with or endorsed by Airtel.</p></section>
+<section class="red">
+<svg class="art" viewBox="0 0 620 720" width="620" aria-hidden="true">
+<path d="M0 0H620V720H150Z" fill="#8f0a1b"/>
+<path d="M114 548H620V566H118Z" fill="#6d0512"/>
+<rect x="258" y="150" width="20" height="250" rx="10" fill="#17110f"/><rect x="502" y="150" width="20" height="250" rx="10" fill="#17110f"/>
+<path d="M218 384H562a22 22 0 0 1 22 22V524a24 24 0 0 1-24 24H220a24 24 0 0 1-24-24V406a22 22 0 0 1 22-22Z" fill="#fff"/>
+<path d="M196 488H584V524a24 24 0 0 1-24 24H220a24 24 0 0 1-24-24Z" fill="#ddd3d0"/>
+<g fill="#17110f"><circle cx="250" cy="440" r="11"/><circle cx="306" cy="440" r="11"/></g><circle cx="362" cy="440" r="24" fill="#d3122a" opacity=".25"/><circle cx="362" cy="440" r="13" fill="#d3122a"/>
+<rect x="470" y="424" width="76" height="32" rx="4" fill="#17110f"/>
+<path d="M330 330a85 85 0 0 1 120 0M292 290a140 140 0 0 1 196 0M254 250a194 194 0 0 1 272 0" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".28"/>
+<path d="M508 456C508 640 470 652 408 652" fill="none" stroke="#fff" stroke-width="14"/><rect x="368" y="634" width="46" height="36" rx="5" fill="#fff"/>
+<path d="M130 652H268" stroke="#fff" stroke-width="14"/><rect x="262" y="634" width="46" height="36" rx="5" fill="#fff"/>
+</svg>
+<h1 style="margin-top:64px">Your internet stopped. Tara finds out why.</h1>
+<p style="margin-top:30px;max-width:430px">An AI voice agent for Airtel internet support, in English and Hindi</p>
+<p class="src" style="max-width:480px;padding:0">Akshat Gurnani, Section B. Mesa School, 23 December 2026.<br>Student case study on mock data. Not affiliated with Airtel.</p></section>
 
-<section><h2>Airtel could face about 6.5 lakh broadband faults a month</h2>
-<div class="cols c3"><div><div class="big">1.54 crore</div><p>home broadband customers, September 2026 [1]</p></div>
-<div><div class="big">4.26</div><p>broadband faults per 100 subscribers, September 2026 [2]</p></div>
-<div><div class="big">₹67</div><p>for one human-handled call (estimate) [3]</p></div></div>
-<p style="margin-top:36px">Callers are at home, working or studying, and want a fix now. Many causes are simple: an area outage, used-up data or a loose cable. A person still verifies, checks and logs each call.</p>
-<p class="src">[1] <a href="https://telecomlead.com/4g-lte/bharti-airtel-q2-fy2027-revenue-rises-17-to-%E2%82%B960878-crore-arpu-hits-%E2%82%B9271-subscribers-reach-692-6-million-128569">TelecomLead, Q2 FY27 results</a>: 15.37 million. [2] <a href="https://telecomlead.com/4g-lte/telecom-complaints-in-india-rise-63-how-airtel-jio-vi-and-bsnl-customers-can-escalate-network-billing-and-broadband-issues-128620">TelecomLead, citing TRAI</a>. The 6.5 lakh is an estimate: [1] × [2], read as a monthly rate. [3] 8 minutes (assumed) at ₹500 an hour, the low end in <a href="https://myoperator.com/blog/ai-support-agent-vs-call-center-india-cost-2026">MyOperator's 2026 guide</a>.</p><span class="num">2</span></section>
+<section><h2>Airtel may get about 6.5 lakh broadband faults a month</h2>
+<div class="sum"><div><div class="big" style="color:var(--ink)">1.54 cr</div><p>home broadband customers [1]</p></div><div class="op">×</div>
+<div><div class="big" style="color:var(--ink)">4.26%</div><p>report a fault in a month [2]</p></div><div class="op">=</div>
+<div><div class="big">6.5 lakh</div><p>faults a month (estimate)</p></div></div>
+<div class="g g2" style="margin-top:52px"><p><b>For the caller:</b> work and classes stop, and they wait to hear why.</p><p><b>For Airtel:</b> a person checks each call by hand, at about ₹67 a call (estimate) [3].</p></div>
+<p class="src">[1] 15.37 million, September 2026: <a href="https://telecomlead.com/4g-lte/bharti-airtel-q2-fy2027-revenue-rises-17-to-%E2%82%B960878-crore-arpu-hits-%E2%82%B9271-subscribers-reach-692-6-million-128569">TelecomLead</a>. [2] 4.26 faults per 100 subscribers, read as a monthly rate: <a href="https://telecomlead.com/4g-lte/telecom-complaints-in-india-rise-63-how-airtel-jio-vi-and-bsnl-customers-can-escalate-network-billing-and-broadband-issues-128620">TelecomLead, citing TRAI</a>. [3] 8 minutes (assumed) at ₹500 an hour: <a href="https://myoperator.com/blog/ai-support-agent-vs-call-center-india-cost-2026">MyOperator</a>.</p><span class="no">2</span></section>
 
-<section><h2>These calls follow a fixed path, so an agent can do the first checks</h2>
-<div class="cols c2"><div><h3>What the agent takes over</h3><ul><li>Verifies the caller with two details</li><li>Checks data, area outage and the line, in that order</li><li>Gives one next step: a fix time, a self-fix or a ticket</li><li>Speaks English or Hindi</li></ul></div>
-<div><h3>What stays with people</h3><ul><li>Recharges, billing decisions and plan changes</li><li>Callers who fail verification twice</li><li>Anyone who asks for a person</li></ul></div></div>
-<p style="margin-top:28px"><strong>Why now:</strong> Airtel's home broadband base grew 28.9% in a year, from 1.19 crore to 1.54 crore. Call volume is likely to grow with it (assumption).</p>
-<p class="src">Growth: <a href="https://telecomlead.com/4g-lte/bharti-airtel-q2-fy2027-revenue-rises-17-to-%E2%82%B960878-crore-arpu-hits-%E2%82%B9271-subscribers-reach-692-6-million-128569">TelecomLead, Q2 FY27 results</a>.</p><span class="num">3</span></section>
+<section><h2>The first checks are the same every time, so Tara can do them</h2>
+<div class="g g2"><div><h3 style="color:var(--red)">Tara does</h3><ul><li>Verify the caller</li><li>Check data, area outage and the line</li><li>Give a fix time, a self-fix or a ticket</li></ul></div>
+<div><h3>People do</h3><ul><li>Recharges, billing and plan changes</li><li>Callers who fail verification twice</li><li>Anyone who asks for a person</li></ul></div></div>
+<p style="margin-top:44px"><b>Why now:</b> Airtel's home broadband base grew 28.9% in a year, so calls are likely to grow too.</p>
+<p class="src">Growth from 1.19 crore to 1.54 crore: <a href="https://telecomlead.com/4g-lte/bharti-airtel-q2-fy2027-revenue-rises-17-to-%E2%82%B960878-crore-arpu-hits-%E2%82%B9271-subscribers-reach-692-6-million-128569">TelecomLead, Q2 FY27 results</a>. Growth in calls is an assumption.</p><span class="no">3</span></section>
 
-<section><h2>Live demo: call it yourself</h2>
-<div class="cols c2"><div><h3>Web call</h3><p class="tbd">Link added once the page is published.</p><h3 style="margin-top:28px">60-second recording</h3><p class="tbd">Added after the first full test call.</p></div>
-<div><h3>Try these three callers</h3><table><tr><th>Mobile</th><th>Last 4</th><th>What happens</th></tr><tr><td>9100000204</td><td>3388</td><td>Line fault, self-fix, then a ticket</td></tr><tr><td>9100000201</td><td>4821</td><td>Outage and fix time</td></tr><tr><td>9100000202</td><td>1137</td><td>Data used up</td></tr></table></div></div>
-<p class="src">Mock accounts from the case pack.</p><span class="num">4</span></section>
+<section><h2>Call Tara now</h2>
+<div style="display:grid;grid-template-columns:270px 1fr;gap:64px"><div><a href="https://airtel-support-voice-agent.vercel.app/" aria-label="Open the call page"><svg viewBox="0 0 33 33" width="270" height="270" shape-rendering="crispEdges" role="img" aria-label="QR code for the call page"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM23 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM17 1h1v1h-1zM21 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM21 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM20 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM15 4h1v1h-1zM18 4h1v1h-1zM23 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM8 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM18 7h1v1h-1zM21 7h1v1h-1zM24 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM11 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM31 9h1v1h-1zM32 9h1v1h-1zM1 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM12 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM11 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM25 11h1v1h-1zM26 11h1v1h-1zM28 11h1v1h-1zM29 11h1v1h-1zM30 11h1v1h-1zM32 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM15 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM0 13h1v1h-1zM1 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM26 13h1v1h-1zM29 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM32 13h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM30 15h1v1h-1zM0 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM32 16h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM32 17h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM0 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM0 21h1v1h-1zM1 21h1v1h-1zM2 21h1v1h-1zM4 21h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM23 21h1v1h-1zM26 21h1v1h-1zM29 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM24 22h1v1h-1zM31 22h1v1h-1zM0 23h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM7 23h1v1h-1zM9 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM18 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM32 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM16 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM9 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM18 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM18 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM31 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM9 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM20 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM28 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1zM17 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM10 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM25 31h1v1h-1zM26 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM30 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM11 32h1v1h-1zM17 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM22 32h1v1h-1zM24 32h1v1h-1zM27 32h1v1h-1zM31 32h1v1h-1z" fill="#17110f"/></svg></a></div>
+<div><p style="margin-bottom:26px">Scan, or open <a href="https://airtel-support-voice-agent.vercel.app/"><b>airtel-support-voice-agent.vercel.app</b></a>. Say “my internet is not working”, then be one of these callers.</p>
+<table><tr><th>Caller</th><th>Mobile number</th><th>Last 4</th><th>What Tara should find</th></tr>
+<tr><td><b>Kiran</b></td><td>91000 00204</td><td>3388</td><td>Line fault, then a ticket</td></tr>
+<tr><td><b>Rohit</b></td><td>91000 00201</td><td>4821</td><td>Area outage and fix time</td></tr>
+<tr><td><b>Sneha</b></td><td>91000 00202</td><td>1137</td><td>Data used up</td></tr></table></div></div>
+<p class="src">Mock accounts from the case pack. Works in the browser with a microphone.</p><span class="no">4</span></section>
 
-<section><h2>One path, with early exits when the cause is found</h2>
-<div class="flow"><div class="n"><b>Verify</b><br>mobile and last 4</div><div class="n"><b>Data left?</b><br>from the account</div><div class="n"><b>Outage?</b><br>by pincode</div><div class="n"><b>Line test</b><br>fault and self-fix</div><div class="n gate"><b>Clear yes?</b><br>summary read back</div><div class="n"><b>Ticket</b><br>ID read slowly</div></div>
-<table style="margin-top:34px"><tr><th>Edge case</th><th>What the agent does</th></tr>
-<tr><td>Data is used up</td><td>Says so with the plan date. No line test. Offers a person for the recharge.</td></tr>
-<tr><td>Area outage</td><td>Says the cause and fix time. No line test. A ticket only if the caller asks.</td></tr>
-<tr><td>Wrong last 4 digits, twice</td><td>Shares no account details and offers a person.</td></tr></table>
-<p class="src">At any point, a caller who asks for a person gets a two-line summary and a handoff (simulated in this demo).</p><span class="num">5</span></section>
+<section><h2>Tara stops as soon as the cause is clear</h2>
+<div class="path"><div><b>Verify</b><small>Mobile number and last 4 digits</small><p class="exit"><i>Wrong twice?</i>Shares nothing and offers a person.</p></div>
+<div><b>Data</b><small>Is any left on the plan?</small><p class="exit"><i>Used up?</i>Says so with the plan end date. Offers a person.</p></div>
+<div><b>Outage</b><small>Is the area down?</small><p class="exit"><i>Yes?</i>Gives the cause and the fix time.</p></div>
+<div><b>Line test</b><small>Is this home's line faulty?</small><p class="exit"><i>Fault?</i>Gives one self-fix to try.</p></div></div>
+<div class="end"><b>Still down?</b><span>Tara reads the ticket back, waits for a clear yes, raises it, then says the ID and the fix time.</span></div>
+<p class="src">Ask for a person at any point and Tara sums up the case and says she is transferring the call (simulated in this demo).</p><span class="no">5</span></section>
 
-<section><h2>Under the hood: four tools and no custom server</h2>
-<table><tr><th>Part</th><th>Choice</th><th>Why</th></tr>
-<tr><td>Speech to text</td><td>Deepgram (English), Sarvam (Hindi)</td><td>One matched to each language</td></tr>
-<tr><td>Language model</td><td>Fast small model, temperature 0.2</td><td>Quick, steady replies</td></tr>
-<tr><td>Text to speech</td><td>ElevenLabs (English), Sarvam (Hindi)</td><td>A named voice for each language</td></tr>
-<tr><td>Tools</td><td>verify_account, check_outage, run_line_test, raise_ticket</td><td>Every fact comes from the API</td></tr>
-<tr><td>Handoff</td><td>Two-line summary, then a transfer message</td><td>Simulated here; Bolna Transfer Call in the pilot</td></tr></table>
-<p class="src">Planned configuration, to be confirmed against the live agent. Runs on Bolna with the Mesa sandbox API.</p><span class="num">6</span></section>
+<section><h2>Every fact comes from a tool, not from the AI's memory</h2>
+<div class="loop"><div class="box"><b>Listens</b><p>Speech to text: Deepgram for English, Sarvam for Hindi</p></div><svg width="28" height="24" viewBox="0 0 28 24"><path d="M0 12H24M14 2L25 12L14 22" fill="none" stroke="#17110f" stroke-width="3"/></svg>
+<div class="box on"><b>Decides</b><p>A small, fast language model picks the next step</p></div><svg width="28" height="24" viewBox="0 0 28 24"><path d="M0 12H24M14 2L25 12L14 22" fill="none" stroke="#17110f" stroke-width="3"/></svg>
+<div class="box"><b>Speaks</b><p>Text to speech: ElevenLabs for English, Sarvam for Hindi</p></div></div>
+<div class="down"><svg width="24" height="32" viewBox="0 0 24 32"><path d="M12 2V30M3 10L12 1L21 10M3 22L12 31L21 22" fill="none" stroke="#17110f" stroke-width="3"/></svg></div>
+<div class="tools"><div><b>Verify account</b>Who is calling, and data left</div><div><b>Check outage</b>Cause and fix time by pincode</div><div><b>Run line test</b>Fault and self-fix</div><div><b>Raise ticket</b>Only after a clear yes</div></div>
+<p class="src">Built on Bolna, which calls the Mesa sandbox API directly. There is no server of our own to fail.</p><span class="no">6</span></section>
 
-<section><h2>Proof: 14 scenarios defined, testing starts now</h2>
-<div class="cols c3"><div><div class="big">0 of 14</div><p>scenarios run so far</p></div><div><h3>Latency</h3><p>Median: <span class="tbd">not measured yet</span></p><p>Worst: <span class="tbd">not measured yet</span></p></div><div><h3>Cost per call</h3><p class="tbd">Not measured yet</p></div></div>
-<table style="margin-top:34px"><tr><th>Group</th><th>Scenarios</th></tr><tr><td>Main outcomes</td><td>Ticket, outage, data used up</td></tr><tr><td>Safety</td><td>Wrong last 4, unknown number, refused ticket, another person's account</td></tr><tr><td>Failure and handoff</td><td>Slow tool, failed tool, asks for a person</td></tr><tr><td>Conversation</td><td>Messy number, off-topic, repeat the ID, switch to Hindi</td></tr></table>
-<p class="src">Results will come from Bolna Call History. Failures stay in the log with the fix.</p><span class="num">7</span></section>
+<section><h2>Testing found real faults, and we are fixing each one</h2>
+<div style="display:grid;grid-template-columns:310px 1fr;gap:64px"><div><div class="big">3 of 22</div><p>early text chats passed every rule</p><div class="mid" style="margin-top:28px;color:var(--ink)">0 leaks</div><p>in 5 chats that tried a wrong last 4 or another person's account</p></div>
+<table><tr><th>What went wrong</th><th>What we changed</th></tr>
+<tr><td>Dropped a digit reading the number back</td><td>New read-back rule and a stronger model</td></tr>
+<tr><td>Raised one ticket before reading it back</td><td>Summary and a clear yes before every ticket</td></tr>
+<tr><td>Refused a number starting “plus 91”</td><td>Now accepted when retested</td></tr>
+<tr><td>Never told a Hindi caller about the outage</td><td>Now told when retested</td></tr></table></div>
+<p class="src">Text chats on early versions, 23 December. A chat fails if it breaks any one rule. Voice latency and cost per call are not measured yet. <a href="eval.html">See all 14 test scenarios</a>.</p><span class="no">7</span></section>
 
-<section><h2>It pays once the agent fully handles one call in three</h2>
-<table><tr><th>Per 1 lakh calls a month</th><th class="r">Today</th><th class="r">With the agent</th></tr>
-<tr><td>Agent cost, all calls (₹22.3 each)</td><td class="r">₹0</td><td class="r">₹22.3 lakh</td></tr>
-<tr><td>Human cost (₹66.7 each)</td><td class="r">₹66.7 lakh</td><td class="r">₹33.3 lakh</td></tr>
-<tr><td><b>Total</b></td><td class="r"><b>₹66.7 lakh</b></td><td class="r"><b>₹55.6 lakh</b></td></tr></table>
-<div class="cols c3" style="margin-top:32px"><div><div class="big">₹11.1 lakh</div><p>saved a month if half the calls need no person</p></div><div><div class="big">33%</div><p>of calls handled without a person to break even</p></div><div><div class="big">1.4 months</div><p>to pay back a ₹15 lakh setup</p></div></div>
-<p class="src">All estimates. Agent: 4 minutes at $0.06, <a href="https://www.bolna.ai/docs/pricing/call-pricing">Bolna Standard rate</a>, at <a href="https://upstox.com/news/market-news/latest-updates/rupee-vs-dollar-dec-22-domestic-currency-logs-5th-straight-session-of-loss-slips-39-paise-to-92-79/article-205466/">₹92.79 per dollar</a>. Human: 8 minutes at ₹500 an hour (<a href="https://myoperator.com/blog/ai-support-agent-vs-call-center-india-cost-2026">MyOperator</a>). Call lengths, the 50% share and the setup cost are assumptions.</p><span class="num">8</span></section>
+<section><h2>Tara pays for herself if she finishes one call in three</h2>
+<p style="margin:-18px 0 20px;color:var(--soft)">Monthly cost of 1 lakh calls, if Tara finishes half of them</p>
+<div class="bar"><b>Today</b><div><span class="who" style="width:80%">People</span><em>₹66.7 lakh</em></div></div>
+<div class="bar"><b>With Tara</b><div><span class="ai" style="width:26.7%">Tara ₹22.3 lakh</span><span class="who" style="width:40%">People ₹33.3 lakh</span><em>₹55.6 lakh</em></div></div>
+<div class="g g3" style="margin-top:30px"><div><div class="mid">₹11.1 lakh</div><p>saved each month</p></div><div><div class="mid">33%</div><p>of calls finished to break even</p></div><div><div class="mid">1.4 months</div><p>to earn back a ₹15 lakh setup</p></div></div>
+<p class="src">All estimates. Tara: ₹22.3 a call, 4 minutes at $0.06 (<a href="https://www.bolna.ai/docs/pricing/call-pricing">Bolna Standard rate</a>), ₹92.79 per dollar (<a href="https://upstox.com/news/market-news/latest-updates/rupee-vs-dollar-dec-22-domestic-currency-logs-5th-straight-session-of-loss-slips-39-paise-to-92-79/article-205466/">Upstox</a>). Person: ₹66.7 a call, 8 minutes at ₹500 an hour (<a href="https://myoperator.com/blog/ai-support-agent-vs-call-center-india-cost-2026">MyOperator</a>). Call lengths, the 50% share and setup cost are assumptions.</p><span class="no">8</span></section>
 
-<section><h2>Three risks, and what stops each one</h2>
-<table><tr><th style="width:30%">Risk</th><th>How the agent prevents it</th><th style="width:27%">Tested by</th></tr>
-<tr><td><b>It invents a cause or a fix time</b></td><td>It may only say what a tool returned. If a tool fails, it says it cannot check and offers a person.</td><td>Failed-tool scenario</td></tr>
-<tr><td><b>It shares someone else's account</b></td><td>No details before both items match. A different number means verifying again.</td><td>Wrong last 4, other account</td></tr>
-<tr><td><b>It acts without consent</b></td><td>It reads the ticket summary back and waits for a clear yes. A ticket is never retried.</td><td>Refused-ticket scenario</td></tr></table>
-<p style="margin-top:28px"><strong>Known limit:</strong> a prompt guides these rules, so production should also enforce verification and consent in the API.</p><span class="num">9</span></section>
+<section><h2>Three things could go wrong, and each has a guard</h2>
+<table style="font-size:25px"><tr><th style="width:42%">Risk</th><th>Guard</th></tr>
+<tr><td style="padding-block:24px"><b>Makes up a cause or fix time</b></td><td style="padding-block:24px">Says only what a tool returned. If a tool fails, says so and offers a person.</td></tr>
+<tr><td style="padding-block:24px"><b>Shares someone else's account</b></td><td style="padding-block:24px">Gives no details until both the number and last 4 match.</td></tr>
+<tr><td style="padding-block:24px"><b>Raises a ticket without consent</b></td><td style="padding-block:24px">Reads the summary back and waits for a clear yes.</td></tr></table>
+<p style="margin-top:30px"><b>Known limit:</b> only the prompt sets these rules today. For real customers, the API must too.</p><span class="no">9</span></section>
 
-<section class="dark"><h2>The ask: a 4-week pilot in one city</h2>
-<div class="cols c2"><div><h3>Plan</h3><ul><li>Week 1: connect live systems, staff listen in</li><li>Weeks 2 and 3: take 10% of “no internet” calls</li><li>Week 4: review and decide</li></ul></div>
-<div><h3>Go only if all three hold</h3><ul><li>At least 40% of calls end without a person or a repeat call in 24 hours</li><li>No account details shared before verification</li><li>No ticket raised without a clear yes</li></ul><p style="margin-top:14px">Otherwise, stop. Break-even is 33%.</p></div></div>
-<p style="margin-top:34px;font-size:26px"><strong>We need from you:</strong> one city, read access to the outage and line-test systems, and one owner in support.</p>
-<p class="src">Pilot size and thresholds are proposals. The 33% break-even is the estimate on slide 8.</p><span class="num">10</span></section>
+<section class="red"><h2>Give Tara one city for four weeks</h2>
+<div class="weeks"><div><b>Week 1</b>Connect live systems. Staff listen in.</div><div><b>Weeks 2 and 3</b>Tara takes 10% of “no internet” calls.</div><div><b>Week 4</b>Review and decide.</div></div>
+<div class="g g2"><div><h3>Continue only if all three hold</h3><ul><li>40% of calls end with no person and no repeat call within 24 hours</li><li>No account details shared before verification</li><li>No ticket raised without a clear yes</li></ul></div>
+<div><h3>What we need from you</h3><ul><li>One city</li><li>Access to the account, outage, line-test and ticket systems</li><li>One owner in support</li></ul></div></div>
+<p class="src">Pilot size and targets are proposals. The 40% target sits above the 33% break-even on slide 8.</p><span class="no">10</span></section>
+
+<script>
+{
+  // Fit each slide to the window, and move between slides with the arrow keys or space.
+  const slides = [...document.querySelectorAll('section')];
+  const fit = () => {
+    const wide = innerWidth > innerHeight;
+    const zoom = Math.min(document.documentElement.clientWidth / 1280, wide ? innerHeight / 720 : Infinity);
+    slides.forEach(s => { s.style.zoom = zoom; });
+  };
+  const steps = {ArrowRight: 1, ArrowDown: 1, PageDown: 1, ' ': 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1};
+  addEventListener('keydown', e => {
+    if (!steps[e.key] || e.metaKey || e.ctrlKey || e.altKey) return;
+    e.preventDefault();
+    const tops = slides.map(s => Math.abs(s.getBoundingClientRect().top));
+    const now = tops.indexOf(Math.min(...tops));
+    slides[Math.max(0, Math.min(slides.length - 1, now + steps[e.key]))].scrollIntoView();
+  });
+  addEventListener('resize', fit);
+  addEventListener('beforeprint', () => slides.forEach(s => { s.style.zoom = 1; }));
+  addEventListener('afterprint', fit);
+  fit();
+}
+</script>
 </body></html>
