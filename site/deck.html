@@ -51,8 +51,9 @@ th{font-size:18px;color:var(--soft);font-weight:500;border:0;padding-block:0 10p
 .who{background:var(--ink)}.ai{background:var(--red)}
 .bar em{font:800 40px/78px Sofia,sans-serif;padding-left:18px;white-space:nowrap}
 
-.clip{display:grid;grid-template-columns:270px 1fr;gap:64px;align-items:center;margin-top:30px;font-size:21px}.clip audio{width:100%}.print{display:none}
-@media print{.clip audio{display:none}.print{display:inline}}
+.film{background:var(--ink);color:#fff;padding-top:40px}.film h2{margin-bottom:22px}.film .src,.film .no{color:#dcd5d2}
+.film video,.film img{display:block;width:924px;height:520px}.print{display:none}
+@media print{.film video{display:none}.print{display:block}}
 
 .weeks{display:grid;grid-template-columns:1fr 2fr 1fr;gap:4px;margin-bottom:36px}
 .weeks div{background:var(--deep);padding:18px 22px;font-size:21px;line-height:1.3}.weeks b{display:block;font:800 32px/1 Sofia,sans-serif;margin-bottom:6px}
@@ -95,8 +96,12 @@ th{font-size:18px;color:var(--soft);font-weight:500;border:0;padding-block:0 10p
 <tr><td><b>Kiran</b></td><td>91000 00204</td><td>3388</td><td>Line fault, then a ticket</td></tr>
 <tr><td><b>Rohit</b></td><td>91000 00201</td><td>4821</td><td>Area outage and fix time</td></tr>
 <tr><td><b>Sneha</b></td><td>91000 00202</td><td>1137</td><td>Data used up</td></tr></table></div></div>
-<div class="clip"><p><b>Or hear a real test call</b><br>Kiran, in English, 1 minute</p><audio controls preload="metadata" src="kiran-call-60s.mp3"></audio><a class="print" href="https://airtel-support-voice-agent.vercel.app/kiran-call-60s.mp3">Play the recording</a></div>
-<p class="src">Mock accounts from the case pack. The recording is shortened from 2 min 26 s: pauses, misheard numbers and some of Tara's replies are cut.</p><span class="no">4</span></section>
+<p class="src">Mock accounts from the case pack.</p><span class="no">4</span></section>
+
+<section class="film"><h2>Watch Tara take a real test call</h2>
+<video controls playsinline preload="metadata" poster="kiran-call-poster.jpg" src="kiran-call.mp4" aria-label="One-minute test call between Kiran and Tara, with every spoken line shown on screen"></video>
+<a class="print" href="https://airtel-support-voice-agent.vercel.app/kiran-call.mp4"><img src="kiran-call-poster.jpg" alt="Play the call video"></a>
+<p class="src">Kiran, in English, 1 minute, on a mock account. Shortened from 2 min 26 s: pauses, misheard numbers and some of Tara's replies are cut.</p><span class="no">5</span></section>
 
 <section><h2>Tara stops as soon as the cause is clear</h2>
 <div class="path"><div><b>Verify</b><small>Mobile number and last 4 digits</small><p class="exit"><i>Wrong twice?</i>Shares nothing and offers a person.</p></div>
@@ -104,7 +109,7 @@ th{font-size:18px;color:var(--soft);font-weight:500;border:0;padding-block:0 10p
 <div><b>Outage</b><small>Is the area down?</small><p class="exit"><i>Yes?</i>Gives the cause and the fix time.</p></div>
 <div><b>Line test</b><small>Is this home's line faulty?</small><p class="exit"><i>Fault?</i>Gives one self-fix to try.</p></div></div>
 <div class="end"><b>Still down?</b><span>Tara reads the ticket back, waits for a clear yes, raises it, then says the ID and the fix time.</span></div>
-<p class="src">Ask for a person at any point and Tara sums up the case and says she is transferring the call (simulated in this demo).</p><span class="no">5</span></section>
+<p class="src">Ask for a person at any point and Tara sums up the case and says she is transferring the call (simulated in this demo).</p><span class="no">6</span></section>
 
 <section><h2>Every fact comes from a tool, not from the AI's memory</h2>
 <div class="loop"><div class="box"><b>Listens</b><p>Speech to text: Deepgram for English, Sarvam for Hindi</p></div><svg width="28" height="24" viewBox="0 0 28 24"><path d="M0 12H24M14 2L25 12L14 22" fill="none" stroke="#17110f" stroke-width="3"/></svg>
@@ -112,33 +117,33 @@ th{font-size:18px;color:var(--soft);font-weight:500;border:0;padding-block:0 10p
 <div class="box"><b>Speaks</b><p>Text to speech: ElevenLabs for English, Sarvam for Hindi</p></div></div>
 <div class="down"><svg width="24" height="32" viewBox="0 0 24 32"><path d="M12 2V30M3 10L12 1L21 10M3 22L12 31L21 22" fill="none" stroke="#17110f" stroke-width="3"/></svg></div>
 <div class="tools"><div><b>Verify account</b>Who is calling, and data left</div><div><b>Check outage</b>Cause and fix time by pincode</div><div><b>Run line test</b>Fault and self-fix</div><div><b>Raise ticket</b>Only after a clear yes</div></div>
-<p class="src">Built on Bolna, which calls the Mesa sandbox API directly. There is no server of our own to fail.</p><span class="no">6</span></section>
+<p class="src">Built on Bolna, which calls the Mesa sandbox API directly. There is no server of our own to fail.</p><span class="no">7</span></section>
 
 <section><h2>12 of 14 tests pass, with two known gaps</h2>
 <div class="g g3" style="margin-bottom:34px"><div><div class="big">12 of 14</div><p>test scenarios passed</p></div><div><div class="big" style="color:var(--ink)">0.4 s</div><p>typical AI reply time on calls</p></div><div><div class="big" style="color:var(--ink)">₹13</div><p>for a full 2.5-minute ticket call</p></div></div>
 <div class="g g2"><div><h3>Fixed after testing</h3><ul><li>Raised a ticket before reading it back</li><li>Answered English callers in Hindi</li><li>Cut in before the number was finished</li></ul></div>
 <div><h3 style="color:var(--red)">Still open</h3><ul><li>Does not hang up by itself after the handoff line</li><li>Reads back only the end of the mobile number</li></ul></div></div>
-<p class="src">Latest result per scenario, 23 December: text chats, plus voice calls for the slow-tool row. Reply time is the model's median over 3 voice calls. Tara also waits 0.7 s after the caller stops. Cost: $0.138 at ₹92.79. <a href="eval.html">See all 14</a>.</p><span class="no">7</span></section>
+<p class="src">Latest result per scenario, 23 December: text chats, plus voice calls for the slow-tool row. Reply time is the model's median over 3 voice calls. Tara also waits 0.7 s after the caller stops. Cost: $0.138 at ₹92.79. <a href="eval.html">See all 14</a>.</p><span class="no">8</span></section>
 
 <section><h2>Tara pays for herself if she finishes one call in three</h2>
 <p style="margin:-18px 0 20px;color:var(--soft)">Monthly cost of 1 lakh calls, if Tara finishes half of them</p>
 <div class="bar"><b>Today</b><div><span class="who" style="width:80%">People</span><em>₹66.7 lakh</em></div></div>
 <div class="bar"><b>With Tara</b><div><span class="ai" style="width:26.7%">Tara ₹22.3 lakh</span><span class="who" style="width:40%">People ₹33.3 lakh</span><em>₹55.6 lakh</em></div></div>
 <div class="g g3" style="margin-top:30px"><div><div class="mid">₹11.1 lakh</div><p>saved each month</p></div><div><div class="mid">33%</div><p>of calls finished to break even</p></div><div><div class="mid">1.4 months</div><p>to earn back a ₹15 lakh setup</p></div></div>
-<p class="src">All estimates. Tara: ₹22.3 a call, 4 minutes at $0.06 (<a href="https://www.bolna.ai/docs/pricing/call-pricing">Bolna Standard rate</a>), ₹92.79 per dollar (<a href="https://upstox.com/news/market-news/latest-updates/rupee-vs-dollar-dec-22-domestic-currency-logs-5th-straight-session-of-loss-slips-39-paise-to-92-79/article-205466/">Upstox</a>). Person: ₹66.7 a call, 8 minutes at ₹500 an hour (<a href="https://myoperator.com/blog/ai-support-agent-vs-call-center-india-cost-2026">MyOperator</a>). Call lengths, the 50% share and setup cost are assumptions.</p><span class="no">8</span></section>
+<p class="src">All estimates. Tara: ₹22.3 a call, 4 minutes at $0.06 (<a href="https://www.bolna.ai/docs/pricing/call-pricing">Bolna Standard rate</a>), ₹92.79 per dollar (<a href="https://upstox.com/news/market-news/latest-updates/rupee-vs-dollar-dec-22-domestic-currency-logs-5th-straight-session-of-loss-slips-39-paise-to-92-79/article-205466/">Upstox</a>). Person: ₹66.7 a call, 8 minutes at ₹500 an hour (<a href="https://myoperator.com/blog/ai-support-agent-vs-call-center-india-cost-2026">MyOperator</a>). Call lengths, the 50% share and setup cost are assumptions.</p><span class="no">9</span></section>
 
 <section><h2>Three things could go wrong, and each has a guard</h2>
 <table style="font-size:25px"><tr><th style="width:42%">Risk</th><th>Guard</th></tr>
 <tr><td style="padding-block:24px"><b>Makes up a cause or fix time</b></td><td style="padding-block:24px">Says only what a tool returned. If a tool fails, says so and offers a person.</td></tr>
 <tr><td style="padding-block:24px"><b>Shares someone else's account</b></td><td style="padding-block:24px">Gives no details until both the number and last 4 match.</td></tr>
 <tr><td style="padding-block:24px"><b>Raises a ticket without consent</b></td><td style="padding-block:24px">Reads the summary back and waits for a clear yes.</td></tr></table>
-<p style="margin-top:30px"><b>Known limit:</b> only the prompt sets these rules today. For real customers, the API must too.</p><span class="no">9</span></section>
+<p style="margin-top:30px"><b>Known limit:</b> only the prompt sets these rules today. For real customers, the API must too.</p><span class="no">10</span></section>
 
 <section class="red"><h2>Give Tara one city for four weeks</h2>
 <div class="weeks"><div><b>Week 1</b>Connect live systems. Staff listen in.</div><div><b>Weeks 2 and 3</b>Tara takes 10% of “no internet” calls.</div><div><b>Week 4</b>Review and decide.</div></div>
 <div class="g g2"><div><h3>Continue only if all three hold</h3><ul><li>40% of calls end with no person and no repeat call within 24 hours</li><li>No account details shared before verification</li><li>No ticket raised without a clear yes</li></ul></div>
 <div><h3>What we need from you</h3><ul><li>One city</li><li>Access to the account, outage, line-test and ticket systems</li><li>One owner in support</li></ul></div></div>
-<p class="src">Pilot size and targets are proposals. The 40% target sits above the 33% break-even on slide 8.</p><span class="no">10</span></section>
+<p class="src">Pilot size and targets are proposals. The 40% target sits above the 33% break-even on slide 9.</p><span class="no">11</span></section>
 
 <script>
 {
