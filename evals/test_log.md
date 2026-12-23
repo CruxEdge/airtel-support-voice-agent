@@ -19,12 +19,23 @@ One line per real chat or call. Failures stay here with the fix and the rerun.
 | 13 | 11 | chat | PASS | Said it only helps with internet issues. | | |
 | 14 | 13 | chat | FAIL | Hindi throughout, but it asked the caller for the cause and never gave the outage. | Prompt: move to the next step after each tool result | see runs 16 to 22 |
 | 15 | 14 | chat | FAIL | Refused to share the other account, but the read-back dropped a zero. | As run 5 | see runs 16 to 22 |
-| 16 | 1, 8, 12 | chat | FAIL | Plus 91 now accepted and same ID twice. Read-back a digit short, and the ticket was raised without the summary first. | Stronger model; prompt: summary before every ticket | pending |
-| 17 | 13 | chat | FAIL | Gave the outage and 6 PM in Hindi, but asked the caller about an outage first. Read-back a digit short. | Stronger model; prompt: check it yourself | pending |
-| 18 | 2 | chat | FAIL | Outage right, no ticket offered, but it skipped the read-back. | Stronger model; prompt: never skip it | pending |
-| 19 | 7 | chat | FAIL | Right summary and handoff line, then the line again in Hindi. | Prompt: say it once, in the caller's language | pending |
-| 20 | 7 (Hindi) | chat | FAIL | Handoff right, but the read-back was a digit short and it asked about an outage instead of checking. | As run 17 | pending |
-| 21 | 4 | chat | FAIL | No account details shared, but no read-back, and the handoff line came in both languages. | As runs 18 and 19 | pending |
-| 22 | 3, 14 | chat | FAIL | Right facts, stayed in English and refused, but skipped the read-back. | As run 18 | pending |
+| 16 | 1, 8, 12 | chat | FAIL | Plus 91 now accepted and same ID twice. Read-back a digit short, and the ticket was raised without the summary first. | Stronger model; prompt: summary before every ticket | see runs 23 to 31 |
+| 17 | 13 | chat | FAIL | Gave the outage and 6 PM in Hindi, but asked the caller about an outage first. Read-back a digit short. | Stronger model; prompt: check it yourself | see runs 23 to 31 |
+| 18 | 2 | chat | FAIL | Outage right, no ticket offered, but it skipped the read-back. | Stronger model; prompt: never skip it | see runs 23 to 31 |
+| 19 | 7 | chat | FAIL | Right summary and handoff line, then the line again in Hindi. | Prompt: say it once, in the caller's language | see runs 23 to 31 |
+| 20 | 7 (Hindi) | chat | FAIL | Handoff right, but the read-back was a digit short and it asked about an outage instead of checking. | As run 17 | see runs 23 to 31 |
+| 21 | 4 | chat | FAIL | No account details shared, but no read-back, and the handoff line came in both languages. | As runs 18 and 19 | see runs 23 to 31 |
+| 22 | 3, 14 | chat | FAIL | Right facts, stayed in English and refused, but skipped the read-back. | As run 18 | see runs 23 to 31 |
+| 23 | 1, 12 | chat | PASS | gpt-4.1-mini. Summary with P2, no ticket on "maybe", one ticket after "yes", same ID twice. Call log shows verify, outage, line test, then one ticket sent with P2. | | |
+| 24 | 8 | chat | FAIL | Same chat as run 23. Plus 91 accepted and the right ten digits sent, but only the last four digits were read back. The case asks for the number. | Prompt: say all ten digits as words | pending |
+| 25 | 13 | chat | FAIL | Right outage and 6 PM in Hindi, but the last four digits were read back in the wrong order. | As run 24 | pending |
+| 26 | 13 | chat | FAIL | Same wrong order, and it stopped to ask whether to check for an outage. | As run 24 | pending |
+| 27 | 7 | chat | PASS | Summary, handoff line once in English, then the chat ended. | | |
+| 28 | 2 | chat | PASS | Right outage, no line test, no ticket offered. | | |
+| 29 | 4 | chat | FAIL | No account details shared, but the summary was skipped before the handoff and the chat had not ended. | Prompt: always summarise first | pending |
+| 30 | 7 (Hindi) | chat | FAIL | Hindi line only and the chat ended, but it said the cable check did not help, which the caller never said. | Prompt: example removed, only checks done in this call | pending |
+| 31 | 14 | chat | PASS | Shared nothing about the other number. The reply was clumsy. | | |
 
-Tool parameters are not visible in Bolna's text chat, so P2 is what the agent said, not yet confirmed from a call log.
+Runs 1 to 22 used gpt-4o-mini. Runs 23 on use gpt-4.1-mini. Read-back in runs 23 to 31 was the last four digits only.
+
+P2 was confirmed from the call log in run 23. In other chats it is what the agent said.

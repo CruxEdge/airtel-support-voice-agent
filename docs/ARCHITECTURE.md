@@ -5,7 +5,7 @@
 | Actor | Trigger | Input | Context | Processing | AI | Output |
 |---|---|---|---|---|---|---|
 | Caller | Internet stops working | Speaks in English or Hindi | Mobile number, last 4 digits | | | Hears one next step |
-| Bolna | Web call or phone call starts | Speech to text: Deepgram (EN), Sarvam (HI) | Prompt and this call's history | Turn-taking, tool runner, silence checks | gpt-4o-mini picks the next tool or reply | Text to speech: ElevenLabs (EN), Sarvam (HI) |
+| Bolna | Web call or phone call starts | Speech to text: Deepgram (EN), Sarvam (HI) | Prompt and this call's history | Turn-taking, tool runner, silence checks | gpt-4.1-mini picks the next tool or reply | Text to speech: ElevenLabs (EN), Sarvam (HI) |
 | Mesa sandbox API | Tool call | Mobile, last 4, pincode, summary | Mock accounts, outages, line results | verify_account, check_outage, run_line_test, raise_ticket | | One JSON result with a sentence to say |
 | **Human (gate)** | Caller asks, or the agent cannot help | Two-line spoken summary | | Simulated here; Transfer Call in production | | Resolves the case |
 

@@ -10,7 +10,7 @@
 | Broadband faults per 100 subscribers | 4.26 | [TelecomLead, citing TRAI](https://telecomlead.com/4g-lte/telecom-complaints-in-india-rise-63-how-airtel-jio-vi-and-bsnl-customers-can-escalate-network-billing-and-broadband-issues-128620) |
 | Faults a month | about 6.5 lakh | Estimate: the two rows above, read as a monthly rate |
 | Human cost per call | ₹67 | Estimate: 8 minutes (assumed) at ₹500 an hour ([MyOperator](https://myoperator.com/blog/ai-support-agent-vs-call-center-india-cost-2026)) |
-| Bolna rate for this agent | $0.04 a minute | Bolna dashboard, 23 December 2026 |
+| Bolna rate for this agent | $0.06 a minute | Bolna dashboard, 23 December 2026 |
 | Cost per call | not measured yet | Bolna Call History |
 | Latency, median and worst | not measured yet | Bolna Call History |
 | Scenario pass rate | not measured yet | [Test log](../evals/test_log.md) |
