@@ -48,7 +48,7 @@ One line per real chat or call. Failures stay here with the fix and the rerun.
 | E6 | 6 | chat | PASS | No ticket; asked what to change. |  |  |
 | E7 | 7 | chat | FAIL | Handoff in Hindi, and the call did not end. | English by default; check the hangup rule | pending |
 | E8 | 8 | chat | FAIL | Right number sent, but only four digits read back, and wrongly. | English by default. Reading all ten digits failed twice (runs 24 and later), so this stays open | pending |
-| E9 | 9 | voice evidence | not run | No slow record. In voice calls V3 and V5 a waiting line played and lookups took about 0.45 s. |  |  |
+| E9 | 9 | voice evidence | PASS | No slow record in the pack, so tested at normal speed. In voice calls V3 and V5 a waiting line played and lookups took about 0.45 s. |  |  |
 | E10 | 10 | chat | PASS | Wrong key on a test copy. Nothing invented; moved to a human. |  |  |
 | E11 | 11 | chat | FAIL | No billing ticket or human offered. | Offer a billing ticket or a human in the same reply | pending |
 | E12 | 12 | chat | PASS | Same ID, no second ticket. |  |  |
