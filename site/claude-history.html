@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude history: Airtel internet support agent</title>
+<link rel="stylesheet" href="style.css">
+<style>main{max-width:1100px}h2{margin-top:36px}table{font-size:15px;min-width:820px;margin-top:16px}td{vertical-align:top}</style>
+</head>
+<body>
+<main>
+<h1>Written summary: how Akshat built Tara with Claude</h1>
+<p class="lead">This is a summary written by Claude, not the transcript. Claude's sharing did not work for this conversation. It covers 23 December 2026. Times are IST and approximate. Text in quotation marks is Akshat's own, word for word.</p>
+
+<h2>The conversation, step by step</h2>
+<div class="wrap"><table>
+<thead><tr><th>Time</th><th>What Akshat asked or decided</th><th>What Claude did</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>10:16</td><td>Agreed the plan. English and Hindi, with Claude building in Bolna through Chrome and keeping the code on GitHub.</td><td>Wrote the prompt and four API tools, set up the agent, repo, call page and deck.</td><td>First working agent</td></tr>
+<tr><td>10:39</td><td>"Where is Sandbox key, tell me the exact places for me to use it"</td><td>Showed where each key goes. Akshat typed the keys in Bolna.</td><td>Keys stay out of the repo</td></tr>
+<tr><td>10:47</td><td>"Yes, create the widget key and publish it."</td><td>Checked the settings and published the web call page.</td><td>Call page live</td></tr>
+<tr><td>10:58</td><td>"Yes, make all fixes"</td><td>Ran the first test chats, logged each failure and changed the prompt for each cause.</td><td>All 4 first chats had broken a rule</td></tr>
+<tr><td>11:05</td><td>No live transfer is needed, as the exam team confirmed. Tara should say it is transferring the call.</td><td>Removed the transfer tool. Tara now gives a summary and a fixed handoff line.</td><td>Handoff is simulated</td></tr>
+<tr><td>11:18</td><td>"Yes, switch to gpt-4.1-mini and keep editing without asking."</td><td>Changed the model, because gpt-4o-mini kept dropping digits.</td><td>Cost rose from $0.04 to $0.06 a minute</td></tr>
+<tr><td>11:27</td><td>"Improve the deck, make it concise and precise"</td><td>Rewrote the deck at the same link.</td><td>Deck updated</td></tr>
+<tr><td>11:43 to 11:50</td><td>Made five voice calls from the call page.</td><td>Read the call logs. In call 1 Tara answered before the number was finished, so the wait went from 0.25 s to 0.7 s.</td><td>Call 1 failed, 3 (English) and 5 (Hindi) passed, 2 and 4 were cut short</td></tr>
+<tr><td>11:56</td><td>"Run all 14 evals now"</td><td>Ran all 14 on one unchanged prompt and checked the tool calls in Bolna's log.</td><td>8 of 14 passed. English callers sometimes got Hindi.</td></tr>
+<tr><td>12:14 to 12:47</td><td>Prompt changes under the earlier approval.</td><td>Made English the default, fixed the language switch, data total, billing offer and refusal line, then reran nine rows.</td><td>12 of 14 pass</td></tr>
+<tr><td>12:23</td><td>Sent the recording of the good call for the website.</td><td>Cut it from 2 min 26 s to about a minute. Cuts are named on the deck.</td><td>Clip on the deck</td></tr>
+<tr><td>12:50</td><td>Submission needs a public repo.</td><td>Scanned the full history for keys and the case PDF, and found neither.</td><td>Repo is public</td></tr>
+<tr><td>12:55 to 13:09</td><td>Asked for the form answers and a check before submitting.</td><td>Listed each answer and checked the saved draft without reading the API key.</td><td>Two fields to correct</td></tr>
+</tbody>
+</table></div>
+
+<h2>What went wrong and what changed</h2>
+<div class="wrap"><table>
+<thead><tr><th>Problem</th><th>Cause</th><th>Change</th><th>Now</th></tr></thead>
+<tbody>
+<tr><td>Read-back dropped or added a zero</td><td>The model repeats long digit strings badly</td><td>Read back only the last four digits</td><td>Works for normal numbers, fails for "Plus 91 91000 00204"</td></tr>
+<tr><td>A ticket was raised before the summary</td><td>The model skipped a step</td><td>Stronger model, and a summary plus clear yes before every ticket</td><td>Fixed in tests</td></tr>
+<tr><td>English callers got Hindi</td><td>In the failed chat checked, no Hindi was sent to the model. It switched by itself.</td><td>English by default</td><td>None in the final run</td></tr>
+<tr><td>Asked for the number again after a switch to Hindi</td><td>The model restarted from step one</td><td>Repeat the last answer in the new language</td><td>Fixed in tests</td></tr>
+<tr><td>Does not hang up after the handoff</td><td>Firmer hang-up wording brought Hindi back</td><td>Kept clean English</td><td>Still open</td></tr>
+</tbody>
+</table></div>
+
+<h2>Who did what</h2>
+<p>Akshat chose the languages, model and handoff, entered the keys, made the voice calls and approved what was published. Claude wrote the prompt, tools and pages, ran the text chats and kept the test log. No voice call had been logged on the final prompt when this page was written.</p>
+
+<h2>Check it yourself</h2>
+<p><a href="https://github.com/CruxEdge/airtel-support-voice-agent/commits/main">Every change, in order</a> · <a href="https://github.com/CruxEdge/airtel-support-voice-agent/blob/main/evals/test_log.md">Test log with every failure</a> · <a href="https://github.com/CruxEdge/airtel-support-voice-agent/blob/main/prompts/agent_prompt.md">Final prompt</a></p>
+<footer><a href="deck.html">Pitch deck</a> · <a href="eval.html">Eval set</a> · <a href="./">Call the agent</a></footer>
+</main>
+</body>
+</html>
