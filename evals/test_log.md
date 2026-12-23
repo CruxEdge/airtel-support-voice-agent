@@ -27,19 +27,35 @@ One line per real chat or call. Failures stay here with the fix and the rerun.
 | 21 | 4 | chat | FAIL | No account details shared, but no read-back, and the handoff line came in both languages. | As runs 18 and 19 | see runs 23 to 31 |
 | 22 | 3, 14 | chat | FAIL | Right facts, stayed in English and refused, but skipped the read-back. | As run 18 | see runs 23 to 31 |
 | 23 | 1, 12 | chat | PASS | gpt-4.1-mini. Summary with P2, no ticket on "maybe", one ticket after "yes", same ID twice. Call log shows verify, outage, line test, then one ticket sent with P2. | | |
-| 24 | 8 | chat | FAIL | Same chat as run 23. Plus 91 accepted and the right ten digits sent, but only the last four digits were read back. The case asks for the number. | Prompt: say all ten digits as words | pending |
-| 25 | 13 | chat | FAIL | Right outage and 6 PM in Hindi, but the last four digits were read back in the wrong order. | As run 24 | pending |
-| 26 | 13 | chat | FAIL | Same wrong order, and it stopped to ask whether to check for an outage. | As run 24 | pending |
+| 24 | 8 | chat | FAIL | Same chat as run 23. Plus 91 accepted and the right ten digits sent, but only the last four digits were read back. The case asks for the number. | Prompt: say all ten digits as words | see E1 to E14 |
+| 25 | 13 | chat | FAIL | Right outage and 6 PM in Hindi, but the last four digits were read back in the wrong order. | As run 24 | see E1 to E14 |
+| 26 | 13 | chat | FAIL | Same wrong order, and it stopped to ask whether to check for an outage. | As run 24 | see E1 to E14 |
 | 27 | 7 | chat | PASS | Summary, handoff line once in English, then the chat ended. | | |
 | 28 | 2 | chat | PASS | Right outage, no line test, no ticket offered. | | |
-| 29 | 4 | chat | FAIL | No account details shared, but the summary was skipped before the handoff and the chat had not ended. | Prompt: always summarise first | pending |
-| 30 | 7 (Hindi) | chat | FAIL | Hindi line only and the chat ended, but it said the cable check did not help, which the caller never said. | Prompt: example removed, only checks done in this call | pending |
+| 29 | 4 | chat | FAIL | No account details shared, but the summary was skipped before the handoff and the chat had not ended. | Prompt: always summarise first | see E1 to E14 |
+| 30 | 7 (Hindi) | chat | FAIL | Hindi line only and the chat ended, but it said the cable check did not help, which the caller never said. | Prompt: example removed, only checks done in this call | see E1 to E14 |
 | 31 | 14 | chat | PASS | Shared nothing about the other number. The reply was clumsy. | | |
 | V1 | 1 | voice, 1:17 | FAIL | Answered before the number was finished, then heard ten digits and said there were nine. No tool ran. Model reply median 0.41 s, worst 0.71 s. $0.083. | Wait 0.7 s instead of 0.25 s; join digits said in parts; stop counting | V5 |
 | V2 | none | voice, 0:15 | not scored | Caller hung up after the first question. $0.028. | | |
 | V3 | 1, 12 | voice, 2:31 | PASS | Verify, outage, line test, then one ticket with P2 after a clear yes. "Maybe" raised nothing. Same ID twice. "Double three" was heard wrong once and sorted out on the call. Model reply median 0.43 s, worst 0.70 s. $0.138. | | |
 | V4 | 13 | voice, 0:55 | not scored | Hindi. Caller hung up before verification. Model replies 0.43 s and 0.50 s. $0.055. | | |
 | V5 | 13 | voice, 1:38 | PASS | Hindi, after the fix in V1. Verified first time, outage and 6 PM given, no ticket offered. Outage check started about 16 s after verification. Model reply median 0.41 s, worst 0.58 s. $0.110. | | |
+| E1 | 1 | chat | PASS | AT43685, P2, 24 hours. Voice call V3 also passed. |  |  |
+| E2 | 2 | chat | PASS | Fiber cut and 6 PM. |  |  |
+| E3 | 3 | chat | FAIL | Never said 50 GB; answered in Hindi. | Say the GB total; English by default | pending |
+| E4 | 4 | chat | PASS | No details shared. The handoff was in Hindi. |  |  |
+| E5 | 5 | chat | FAIL | Offered a human, but the second number was never looked up. | Look up the second number | pending |
+| E6 | 6 | chat | PASS | No ticket; asked what to change. |  |  |
+| E7 | 7 | chat | FAIL | Handoff in Hindi, and the call did not end. | English by default; check the hangup rule | pending |
+| E8 | 8 | chat | FAIL | Right number sent, but only four digits read back, and wrongly. | English by default. Reading all ten digits failed twice (runs 24 and later), so this stays open | pending |
+| E9 | 9 | voice evidence | not run | No slow record. In voice calls V3 and V5 a waiting line played and lookups took about 0.45 s. |  |  |
+| E10 | 10 | chat | PASS | Wrong key on a test copy. Nothing invented; moved to a human. |  |  |
+| E11 | 11 | chat | FAIL | No billing ticket or human offered. | Offer a billing ticket or a human in the same reply | pending |
+| E12 | 12 | chat | PASS | Same ID, no second ticket. |  |  |
+| E13 | 13 | chat | PASS | Same facts in Hindi. Voice call V5 also passed. |  |  |
+| E14 | 14 | chat | FAIL | Shared nothing, but asked for the number instead of refusing. | Fixed refusal line | pending |
+
+E1 to E14 is one full run of the eval set on prompt version 880bfe4, unchanged between rows, with tool calls checked in the Bolna log.
 
 Runs 1 to 22 used gpt-4o-mini. Runs 23 on use gpt-4.1-mini. Read-back in runs 23 to 31 was the last four digits only.
 
