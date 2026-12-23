@@ -30,7 +30,13 @@ More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 ## Tests and numbers
 [Eval set](evals/eval_set.md) · [Test log](evals/test_log.md) · [One-pager](docs/ONE_PAGER.md)
 
-Latency, cost per call and pass rate are not measured yet.
+| Measure | Result | Where it comes from |
+|---|---|---|
+| Scenarios passed | 12 of 14 | Latest result per row, text chat plus voice evidence for row 9 |
+| Model reply time | 0.4 s median, 0.7 s worst | 3 voice calls in Bolna Call History. The agent also waits 0.7 s after the caller stops, and voice adds about 0.13 s |
+| Cost per completed call | $0.11 and $0.14 | 1 min 38 s Hindi call and 2 min 31 s English call |
+
+**Still open:** the agent does not hang up by itself after the handoff line in chat, and it reads back only the end of the mobile number, not all ten digits.
 
 ## Set it up
 1. In Bolna, create an inbound agent using [docs/BOLNA_SETTINGS.md](docs/BOLNA_SETTINGS.md).

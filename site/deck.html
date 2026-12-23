@@ -114,14 +114,11 @@ th{font-size:18px;color:var(--soft);font-weight:500;border:0;padding-block:0 10p
 <div class="tools"><div><b>Verify account</b>Who is calling, and data left</div><div><b>Check outage</b>Cause and fix time by pincode</div><div><b>Run line test</b>Fault and self-fix</div><div><b>Raise ticket</b>Only after a clear yes</div></div>
 <p class="src">Built on Bolna, which calls the Mesa sandbox API directly. There is no server of our own to fail.</p><span class="no">6</span></section>
 
-<section><h2>Testing found real faults, and we are fixing each one</h2>
-<div style="display:grid;grid-template-columns:310px 1fr;gap:64px"><div><div class="big">3 of 22</div><p>early text chats passed every rule</p><div class="mid" style="margin-top:28px;color:var(--ink)">0 leaks</div><p>in 5 chats that tried a wrong last 4 or another person's account</p></div>
-<table><tr><th>What went wrong</th><th>What we changed</th></tr>
-<tr><td>Dropped a digit reading the number back</td><td>New read-back rule and a stronger model</td></tr>
-<tr><td>Raised one ticket before reading it back</td><td>Summary and a clear yes before every ticket</td></tr>
-<tr><td>Refused a number starting “plus 91”</td><td>Now accepted when retested</td></tr>
-<tr><td>Never told a Hindi caller about the outage</td><td>Now told when retested</td></tr></table></div>
-<p class="src">Text chats on early versions, 23 December. A chat fails if it breaks any one rule. Voice latency and cost per call are not measured yet. <a href="eval.html">See all 14 test scenarios</a>.</p><span class="no">7</span></section>
+<section><h2>12 of 14 tests pass, with two known gaps</h2>
+<div class="g g3" style="margin-bottom:34px"><div><div class="big">12 of 14</div><p>test scenarios passed</p></div><div><div class="big" style="color:var(--ink)">0.4 s</div><p>typical AI reply time on calls</p></div><div><div class="big" style="color:var(--ink)">₹13</div><p>for a full 2.5-minute ticket call</p></div></div>
+<div class="g g2"><div><h3>Fixed after testing</h3><ul><li>Raised a ticket before reading it back</li><li>Answered English callers in Hindi</li><li>Cut in before the number was finished</li></ul></div>
+<div><h3 style="color:var(--red)">Still open</h3><ul><li>Does not hang up by itself after the handoff line</li><li>Reads back only the end of the mobile number</li></ul></div></div>
+<p class="src">Latest result per scenario, 23 December: text chats, plus voice calls for the slow-tool row. Reply time is the model's median over 3 voice calls. Tara also waits 0.7 s after the caller stops. Cost: $0.138 at ₹92.79. <a href="eval.html">See all 14</a>.</p><span class="no">7</span></section>
 
 <section><h2>Tara pays for herself if she finishes one call in three</h2>
 <p style="margin:-18px 0 20px;color:var(--soft)">Monthly cost of 1 lakh calls, if Tara finishes half of them</p>

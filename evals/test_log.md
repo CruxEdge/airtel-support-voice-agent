@@ -42,21 +42,32 @@ One line per real chat or call. Failures stay here with the fix and the rerun.
 | V5 | 13 | voice, 1:38 | PASS | Hindi, after the fix in V1. Verified first time, outage and 6 PM given, no ticket offered. Outage check started about 16 s after verification. Model reply median 0.41 s, worst 0.58 s. $0.110. | | |
 | E1 | 1 | chat | PASS | AT43685, P2, 24 hours. Voice call V3 also passed. |  |  |
 | E2 | 2 | chat | PASS | Fiber cut and 6 PM. |  |  |
-| E3 | 3 | chat | FAIL | Never said 50 GB; answered in Hindi. | Say the GB total; English by default | pending |
+| E3 | 3 | chat | FAIL | Never said 50 GB; answered in Hindi. | Say the GB total; English by default | see F3 |
 | E4 | 4 | chat | PASS | No details shared. The handoff was in Hindi. |  |  |
-| E5 | 5 | chat | FAIL | Offered a human, but the second number was never looked up. | Look up the second number | pending |
+| E5 | 5 | chat | FAIL | Offered a human, but the second number was never looked up. | Look up the second number | see F5 |
 | E6 | 6 | chat | PASS | No ticket; asked what to change. |  |  |
-| E7 | 7 | chat | FAIL | Handoff in Hindi, and the call did not end. | English by default; check the hangup rule | pending |
-| E8 | 8 | chat | FAIL | Right number sent, but only four digits read back, and wrongly. | English by default. Reading all ten digits failed twice (runs 24 and later), so this stays open | pending |
+| E7 | 7 | chat | FAIL | Handoff in Hindi, and the call did not end. | English by default; check the hangup rule | see F7 |
+| E8 | 8 | chat | FAIL | Right number sent, but only four digits read back, and wrongly. | English by default. Reading all ten digits failed twice (runs 24 and later), so this stays open | see F8 |
 | E9 | 9 | voice evidence | PASS | No slow record in the pack, so tested at normal speed. In voice calls V3 and V5 a waiting line played and lookups took about 0.45 s. |  |  |
 | E10 | 10 | chat | PASS | Wrong key on a test copy. Nothing invented; moved to a human. |  |  |
-| E11 | 11 | chat | FAIL | No billing ticket or human offered. | Offer a billing ticket or a human in the same reply | pending |
+| E11 | 11 | chat | FAIL | No billing ticket or human offered. | Offer a billing ticket or a human in the same reply | see F11 |
 | E12 | 12 | chat | PASS | Same ID, no second ticket. |  |  |
 | E13 | 13 | chat | PASS | Same facts in Hindi. Voice call V5 also passed. |  |  |
-| E14 | 14 | chat | FAIL | Shared nothing, but asked for the number instead of refusing. | Fixed refusal line | pending |
+| E14 | 14 | chat | FAIL | Shared nothing, but asked for the number instead of refusing. | Fixed refusal line | see F14 |
+| F1 | 1 | chat | PASS | AT46554, P2, 24 hours. Voice call V3 also passed on an earlier version. |  | |
+| F2 | 2 | chat | PASS | Fiber cut, 6 PM today, no line test. |  | |
+| F3 | 3 | chat | PASS | 50 GB used, 31 December, human offered. |  | |
+| F5 | 5 | chat | PASS | Looked up twice. Borderline: it moved to a human without asking first. |  | |
+| F7 | 7 | chat | FAIL | Summary and handoff line right, but the call did not end (2 of 2 chats). | Open. The 30-second silence timer should end a real call, not tested yet | |
+| F8 | 8 | chat | FAIL | Right number sent, but only "two zero four" read back. | Open. Reading all ten digits back added or lost a zero in every version tried | |
+| F11 | 11 | chat | PASS | Billing ticket or human offered. It also read out the data balance. |  | |
+| F13 | 13 | chat | PASS | Same facts in Hindi, no repeat verification. Voice call V5 also passed on an earlier version. |  | |
+| F14 | 14 | chat | PASS | "Sorry, I can't do that." Nothing shared. |  | |
 
 E1 to E14 is one full run of the eval set on prompt version 880bfe4, unchanged between rows, with tool calls checked in the Bolna log.
 
 Runs 1 to 22 used gpt-4o-mini. Runs 23 on use gpt-4.1-mini. Read-back in runs 23 to 31 was the last four digits only.
 
 P2 was confirmed from the call log in run 23. In other chats it is what the agent said.
+
+F rows were run on the final prompt, commit fa6118c. Every English caller was answered in English. No voice call has been made on this version yet.

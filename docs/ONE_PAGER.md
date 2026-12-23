@@ -11,10 +11,10 @@
 | Faults a month | about 6.5 lakh | Estimate: the two rows above, read as a monthly rate |
 | Human cost per call | ₹67 | Estimate: 8 minutes (assumed) at ₹500 an hour ([MyOperator](https://myoperator.com/blog/ai-support-agent-vs-call-center-india-cost-2026)) |
 | Bolna rate for this agent | $0.06 a minute | Bolna dashboard, 23 December 2026 |
-| Cost per call | not measured yet | Bolna Call History |
-| Latency, median and worst | not measured yet | Bolna Call History |
-| Scenario pass rate | not measured yet | [Test log](../evals/test_log.md) |
+| Cost per completed call | $0.11 and $0.14 (about ₹10 and ₹13) | Bolna Call History, two voice calls |
+| Model reply time, median and worst | 0.4 s and 0.7 s | Bolna Call History, three voice calls. Excludes the 0.7 s wait after the caller stops |
+| Scenarios passed | 12 of 14 | [Test log](../evals/test_log.md) |
 
 **Pilot:** 4 weeks, one city, 10% of "no internet" calls.
 **Go only if:** at least 40% of calls end without a person or a repeat call in 24 hours, no details are shared before verification, and no ticket is raised without a clear yes.
-**Next fix:** enforce verification and consent in the API, not only in the prompt.
+**Next fixes:** hang up after the handoff, read back the full number, and enforce verification and consent in the API, not only in the prompt.
