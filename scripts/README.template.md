@@ -1,0 +1,55 @@
+# Airtel internet support voice agent
+
+A voice agent that answers "my internet is not working" calls in English and Hindi. It verifies the caller, finds the cause, and gives one clear next step. Student case study with a mock API and mock data, not affiliated with or endorsed by Airtel.
+
+- **Call it:** https://airtel-support-voice-agent.vercel.app/
+- **Pitch deck:** https://airtel-support-voice-agent.vercel.app/deck.html
+- **Bolna agent ID:** `690c1e5d-4f2e-453a-91f8-e52c732968b8`
+
+## Try it in 60 seconds
+1. Open the link, press the call button and allow the microphone.
+2. Say "No internet since morning."
+3. Give mobile 9100000204, then last four digits 3388.
+4. When asked about the cable, say it did not help. Say yes to the ticket.
+
+## Tools
+| Tool | Type | When it runs | Waiting line |
+|---|---|---|---|
+| `verify_account` | Read | First, with mobile and last 4 digits | Thank you. One moment while I check your account. |
+| `check_outage` | Read | Caller verified and data left | Let me check for any network issue in your area. |
+| `run_line_test` | Read | No outage, still not working | I am running a quick test on your line. |
+| `raise_ticket` | Write | Only after a clear yes | I am raising your ticket now. |
+| Transfer Call | Bolna built-in | Caller asks, or two failures | I am connecting you to a support person now. |
+
+If a tool fails, the agent says "Sorry, I can't check that right now", tries a check once more, then offers a person.
+
+## Components map
+![Components map](docs/components-map.png)
+
+More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Tests and numbers
+[Eval set](evals/eval_set.md) · [Test log](evals/test_log.md) · [One-pager](docs/ONE_PAGER.md)
+
+Latency, cost per call and pass rate are not measured yet.
+
+## Set it up
+1. In Bolna, create an inbound agent using [docs/BOLNA_SETTINGS.md](docs/BOLNA_SETTINGS.md).
+2. Paste the prompt below.
+3. In Tools, add each JSON below with **Write manually**, and replace `<SANDBOX_KEY>` in Bolna only.
+4. Add Transfer Call with the text in [tools/transfer_call.md](tools/transfer_call.md) and your own number.
+5. Create a web widget key for your domain, set it in `site/config.js`, and host the `site` folder.
+
+## Known limits
+- The prompt guides verification and consent. The API does not enforce them.
+- Mock data: tickets are not saved.
+- Bolna's guide describes transfer for phone calls. Transfer from a web call is unverified.
+- The case pack has no Telegram, email or handoff-summary endpoint, so the summary is spoken only.
+
+## Prompt
+```text
+[[PROMPT]]
+```
+
+## Tool JSON
+[[TOOLS]]
