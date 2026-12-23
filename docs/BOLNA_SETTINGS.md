@@ -28,4 +28,4 @@
 | ticket_id | text | exactly as the tool returned it, or none |
 | caller_language | choice | english, hindi, mixed |
 
-**Hangup rule:** end the call only after the caller says there is nothing else and you have said goodbye.
+**Hangup rule:** end the call only after the caller says there is nothing else and you have said goodbye, or straight after you have said the line that you are transferring the call to a human.
