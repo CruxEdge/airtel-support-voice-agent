@@ -1,6 +1,6 @@
 # Eval set
 
-Rows 1 to 12 are the case's test plan. Rows 13 and 14 are added. A result stays "not run" until a real chat or call has run.
+Rows 1 to 12 are the case's test plan. Rows 13 and 14 are added. The customers are the case's sample records. Results are for the final version of the agent, so a row stays "not run" until that version is tested. Early versions were tested by text chat and those failures are kept in the test log.
 
 | id | scenario | caller line | expected tool calls | pass rule | result | reason |
 |---|---|---|---|---|---|---|
