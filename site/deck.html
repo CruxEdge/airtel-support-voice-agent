@@ -51,6 +51,9 @@ th{font-size:18px;color:var(--soft);font-weight:500;border:0;padding-block:0 10p
 .who{background:var(--ink)}.ai{background:var(--red)}
 .bar em{font:800 40px/78px Sofia,sans-serif;padding-left:18px;white-space:nowrap}
 
+.clip{display:grid;grid-template-columns:270px 1fr;gap:64px;align-items:center;margin-top:30px;font-size:21px}.clip audio{width:100%}.print{display:none}
+@media print{.clip audio{display:none}.print{display:inline}}
+
 .weeks{display:grid;grid-template-columns:1fr 2fr 1fr;gap:4px;margin-bottom:36px}
 .weeks div{background:var(--deep);padding:18px 22px;font-size:21px;line-height:1.3}.weeks b{display:block;font:800 32px/1 Sofia,sans-serif;margin-bottom:6px}
 </style></head><body>
@@ -92,7 +95,8 @@ th{font-size:18px;color:var(--soft);font-weight:500;border:0;padding-block:0 10p
 <tr><td><b>Kiran</b></td><td>91000 00204</td><td>3388</td><td>Line fault, then a ticket</td></tr>
 <tr><td><b>Rohit</b></td><td>91000 00201</td><td>4821</td><td>Area outage and fix time</td></tr>
 <tr><td><b>Sneha</b></td><td>91000 00202</td><td>1137</td><td>Data used up</td></tr></table></div></div>
-<p class="src">Mock accounts from the case pack. Works in the browser with a microphone.</p><span class="no">4</span></section>
+<div class="clip"><p><b>Or hear a real test call</b><br>Kiran, in English, 1 minute</p><audio controls preload="metadata" src="kiran-call-60s.mp3"></audio><a class="print" href="https://airtel-support-voice-agent.vercel.app/kiran-call-60s.mp3">Play the recording</a></div>
+<p class="src">Mock accounts from the case pack. The recording is shortened from 2 min 26 s: pauses, misheard numbers and some of Tara's replies are cut.</p><span class="no">4</span></section>
 
 <section><h2>Tara stops as soon as the cause is clear</h2>
 <div class="path"><div><b>Verify</b><small>Mobile number and last 4 digits</small><p class="exit"><i>Wrong twice?</i>Shares nothing and offers a person.</p></div>
@@ -150,7 +154,7 @@ th{font-size:18px;color:var(--soft);font-weight:500;border:0;padding-block:0 10p
   };
   const steps = {ArrowRight: 1, ArrowDown: 1, PageDown: 1, ' ': 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1};
   addEventListener('keydown', e => {
-    if (!steps[e.key] || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!steps[e.key] || e.target.tagName === 'AUDIO' || e.metaKey || e.ctrlKey || e.altKey) return;
     e.preventDefault();
     const tops = slides.map(s => Math.abs(s.getBoundingClientRect().top));
     const now = tops.indexOf(Math.min(...tops));
