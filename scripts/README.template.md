@@ -19,9 +19,8 @@ A voice agent that answers "my internet is not working" calls in English and Hin
 | `check_outage` | Read | Caller verified and data left | Let me check for any network issue in your area. |
 | `run_line_test` | Read | No outage, still not working | I am running a quick test on your line. |
 | `raise_ticket` | Write | Only after a clear yes | I am raising your ticket now. |
-| Transfer Call | Bolna built-in | Caller asks, or two failures | I am connecting you to a support person now. |
 
-If a tool fails, the agent says "Sorry, I can't check that right now", tries a check once more, then offers a person.
+If a tool fails, the agent says "Sorry, I can't check that right now", tries a check once more, then offers a person. For a handoff, it says a two-line summary and "I am transferring your call to a human for a better resolution experience."
 
 ## Components map
 ![Components map](docs/components-map.png)
@@ -37,13 +36,12 @@ Latency, cost per call and pass rate are not measured yet.
 1. In Bolna, create an inbound agent using [docs/BOLNA_SETTINGS.md](docs/BOLNA_SETTINGS.md).
 2. Paste the prompt below.
 3. In Tools, add each JSON below with **Write manually**, and replace `<SANDBOX_KEY>` in Bolna only.
-4. Add Transfer Call with the text in [tools/transfer_call.md](tools/transfer_call.md) and your own number.
-5. Create a web widget key for your domain, set it in `site/config.js`, and host the `site` folder.
+4. Create a web widget key for your domain, set it in `site/config.js`, and host the `site` folder.
 
 ## Known limits
 - The prompt guides verification and consent. The API does not enforce them.
 - Mock data: tickets are not saved.
-- Bolna's guide describes transfer for phone calls. Transfer from a web call is unverified.
+- Human handoff is simulated. The agent gives a two-line summary, says it is transferring, and ends the call. The exam team confirmed no live transfer is needed. [tools/transfer_call.md](tools/transfer_call.md) has the setup for a real one.
 - The case pack has no Telegram, email or handoff-summary endpoint, so the summary is spoken only.
 
 ## Prompt

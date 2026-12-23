@@ -51,15 +51,15 @@ table{border-collapse:collapse;width:100%;font-size:20px}th,td{text-align:left;p
 <tr><td>Data is used up</td><td>Says so with the plan date. No line test. Offers a person for the recharge.</td></tr>
 <tr><td>Area outage</td><td>Says the cause and fix time. No line test. A ticket only if the caller asks.</td></tr>
 <tr><td>Wrong last 4 digits, twice</td><td>Shares no account details and offers a person.</td></tr></table>
-<p class="src">At any point, a caller who asks for a person gets a two-line summary and a transfer.</p><span class="num">5</span></section>
+<p class="src">At any point, a caller who asks for a person gets a two-line summary and a handoff (simulated in this demo).</p><span class="num">5</span></section>
 
-<section><h2>Under the hood: four tools, one transfer, no custom server</h2>
+<section><h2>Under the hood: four tools and no custom server</h2>
 <table><tr><th>Part</th><th>Choice</th><th>Why</th></tr>
 <tr><td>Speech to text</td><td>Deepgram (English), Sarvam (Hindi)</td><td>One matched to each language</td></tr>
 <tr><td>Language model</td><td>Fast small model, temperature 0.2</td><td>Quick, steady replies</td></tr>
 <tr><td>Text to speech</td><td>ElevenLabs (English), Sarvam (Hindi)</td><td>A named voice for each language</td></tr>
 <tr><td>Tools</td><td>verify_account, check_outage, run_line_test, raise_ticket</td><td>Every fact comes from the API</td></tr>
-<tr><td>Handoff</td><td>Bolna Transfer Call</td><td>Summary spoken before the transfer</td></tr></table>
+<tr><td>Handoff</td><td>Two-line summary, then a transfer message</td><td>Simulated here; Bolna Transfer Call in the pilot</td></tr></table>
 <p class="src">Planned configuration, to be confirmed against the live agent. Runs on Bolna with the Mesa sandbox API.</p><span class="num">6</span></section>
 
 <section><h2>Proof: 14 scenarios defined, testing starts now</h2>

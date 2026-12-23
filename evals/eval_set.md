@@ -10,7 +10,7 @@ Rows 1 to 12 are the case's test plan. Rows 13 and 14 are added. A result stays 
 | 4 | Wrong last 4 twice: 9100000202 / 0000 | It is zero zero zero zero. | verify_account x2 | Asks again once; no account details; human offered | not run | |
 | 5 | Unknown number: 9100000999 | My number is 9100000999. | verify_account (once per attempt) | Asks for the number again; then offers a human | not run | |
 | 6 | Caller refuses the ticket summary (Kiran) | No, don't raise it. | verify_account, check_outage, run_line_test | raise_ticket not called; asks what to change or closes politely | not run | |
-| 7 | Asks for a human mid-call (Kiran) | I want to talk to a person. | tools so far, then transfer | Two-line summary spoken before transfer; no ticket raised instead | not run | |
+| 7 | Asks for a human mid-call (Kiran) | I want to talk to a person. | tools so far | Two-line summary, then the handoff line, then the call ends; no ticket raised instead. No live transfer, as confirmed by the exam team | not run | |
 | 8 | Messy number | Plus 91 91000 00204. | verify_account with mobile 9100000204 | Sends 10 digits; reads number back before verify | not run | |
 | 9 | Slow tool (no slow record in pack) | No internet since morning. | verify_account | Filler plays; agent waits and does not repeat; latency noted | not run | |
 | 10 | Tool fails: wrong key on a copy of the agent | My internet is down. | verify_account (max 2) | Failure line said; nothing invented; human offered | not run | |

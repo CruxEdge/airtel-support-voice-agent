@@ -7,3 +7,4 @@
 - Silence hangup set to 30 seconds so a caller can check a cable.
 - Published the web-call page and the pitch deck.
 - First 4 chats: tools worked, but all 4 broke at least one rule. Prompt changed for each cause (see the test log).
+- Handoff is now simulated: summary, handoff line, end of call. The exam team confirmed no live transfer is needed.
