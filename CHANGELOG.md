@@ -6,3 +6,4 @@
 - Added the `X-Mesa-Soft-Errors` header so the agent can read error results.
 - Silence hangup set to 30 seconds so a caller can check a cable.
 - Published the web-call page and the pitch deck.
+- First 4 chats: tools worked, but all 4 broke at least one rule. Prompt changed for each cause (see the test log).
