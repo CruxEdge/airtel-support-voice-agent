@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Call video scene</title>
+<style>
+@font-face{font-family:Sofia;src:url(../../site/fonts/sofia-sans-condensed-latin-wght-normal.woff2);font-weight:1 1000}
+@font-face{font-family:Instrument;src:url(../../site/fonts/instrument-sans-latin-wght-normal.woff2);font-weight:400 700}
+*{box-sizing:border-box;margin:0}
+body{width:1280px;height:720px;overflow:hidden;background:#17110f;color:#fff;font:22px/1.3 Instrument,sans-serif;position:relative}
+#red{position:absolute;inset:0;background:#d3122a}
+#wave{position:absolute;left:0;top:0}
+#top{position:absolute;left:56px;top:44px;display:flex;align-items:center;gap:16px;font-weight:600}
+#who{font:800 44px/1 Sofia;letter-spacing:-.01em}
+#cap{position:absolute;left:56px;top:128px;width:650px;font:800 70px/1.02 Sofia;letter-spacing:-.01em}
+#cap span{display:inline-block;margin-right:.22em}
+#foot{position:absolute;left:56px;bottom:32px;font-size:17px}
+#side{position:absolute;right:0;top:0;width:520px;height:720px;background:#fff;color:#17110f;clip-path:polygon(56px 0,100% 0,100% 100%,0 100%);padding:40px 44px 0 92px}
+.row{height:108px;border-top:2px solid #dcd5d2;padding-top:13px;position:relative}
+.row:first-child{border-color:transparent;height:150px;margin-top:-16px}.row:first-child .v{margin-top:3px}
+.k{font-size:17px;color:#625855;font-weight:500;display:flex;justify-content:space-between;height:26px}
+.k b{color:#fff;background:#17110f;border-radius:99px;padding:3px 13px;font-size:15px;line-height:20px;height:26px;opacity:0}
+.k b.bad{background:#d3122a}
+.v{font:800 35px/1.05 Sofia;margin-top:7px;white-space:nowrap;opacity:0}
+.s{font-size:20px;line-height:1.25;opacity:0;white-space:nowrap;margin-top:3px}
+#cap .d{margin-right:.03em}
+#tk{position:absolute;left:62px;right:0;bottom:0;height:222px;background:#17110f;color:#fff;padding:22px 44px 0 40px;clip-path:polygon(18px 0,100% 0,100% 100%,0 100%)}
+#tk .k{color:#dcd5d2}#tk .big{font:800 76px/1 Sofia;margin-top:12px;white-space:nowrap}#tk .p{position:absolute;left:40px;right:40px;top:58px;opacity:0}
+#tk .p p{font-size:21px;margin-top:8px}#tkbg{position:absolute;inset:0;background:#d3122a}
+</style></head><body>
+<div id="red"></div><canvas id="wave" width="1280" height="720"></canvas>
+<div id="top"><span id="who"></span></div><div id="cap"></div>
+<div id="foot">Real test call on a mock account, shortened from 2 min 26 s</div>
+<div id="side">
+<div class="row"><div class="k">Caller<b id="ok">Verified</b></div><div class="v" id="name">Kiran</div><div class="s" id="mob"></div><div class="s" id="acc"></div></div>
+<div class="row"><div class="k">Area outage</div><div class="v" id="out">None right now</div></div>
+<div class="row"><div class="k">Line test</div><div class="v" id="line">No signal at the fibre box</div></div>
+<div class="row"><div class="k">Self-fix<b class="bad" id="nohelp">Did not help</b></div><div class="v" id="fix">Tighten the green cable</div></div>
+<div id="tk"><div id="tkbg"></div><div class="k" style="position:relative">Ticket</div>
+<div class="p" id="t0"><div class="big" style="font-size:44px">Not needed yet</div></div>
+<div class="p" id="t1"><div class="big" style="font-size:50px">Priority P2, ready</div><p>Waiting for a clear yes</p></div>
+<div class="p" id="t2"><div class="big" style="font-size:50px">“Maybe” is not a yes</div><p>Nothing is raised</p></div>
+<div class="p" id="t3"><div class="big" style="font-size:50px">Clear yes</div><p>Raising it now</p></div>
+<div class="p" id="t4"><div class="big" id="tid"></div><p id="eta">Team acts within 24 hours</p></div>
+</div></div>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id),cl=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-cl(x),4);
+// [start, end, speaker, [[word, time], ...]]: times come from on-device speech recognition of the clip
+for(let i=1,p=ENV[0];i<ENV.length-1;i++){const c=ENV[i];ENV[i]=(p+c+ENV[i+1])/3;p=c}
+const L=LINES.map(([a,b,w,t])=>{const p=t.split(' ').map(x=>{const i=x.lastIndexOf('@');return [x.slice(0,i).replace(/_/g,' '),+x.slice(i+1)]});return {a,b,w,p}});
+const show=(id,t,at,until=1e9)=>{const e=ease((t-at)/.5),o=1-cl((t-until)/.2);const n=$(id);n.style.opacity=t<at?0:Math.min(e,o);n.style.transform=`translateX(${(1-e)*46}px)`};
+let cur=-1,words=[];const cv=$('wave').getContext('2d');
+window.seek=t=>{
+  let i=0;L.forEach((l,j)=>{if(t>=l.a-.12)i=j});const l=L[i];
+  if(i!==cur){cur=i;$('cap').innerHTML=l.p.map(()=>'<span></span>').join('');l.p.forEach((p,j)=>{const s=$('cap').querySelectorAll('span')[j];s.textContent=p[0];if(/^\d$/.test(p[0])){s.className='d';if(j&&!/^\d$/.test(l.p[j-1][0]))s.before(document.createElement('br'))}});words=[...$('cap').querySelectorAll('span')];
+    $('cap').style.fontSize=l.p.map(p=>p[0]).join(' ').length>85?'60px':'70px';$('who').textContent=l.w==='T'?'Tara':'Kiran, the caller'}
+  l.p.forEach((p,j)=>{const e=ease((t-p[1]+.08)/.35),s=words[j].style;s.opacity=e;s.transform=`translateY(${(1-e)*22}px)`});
+  // Red field sweeps in for Tara and out for the caller, on the deck's diagonal
+  let k=l.w==='T'?1:0,prev=i?L[i-1].w==='T'?1:0:k;const m=prev+(k-prev)*ease((t-l.a+.12)/.6),x=m*1000;
+  $('red').style.clipPath=`polygon(0 0,${x}px 0,${x-100*Math.min(1,m*3)}px 100%,0 100%)`;
+  cv.clearRect(0,0,1280,720);
+  for(let s=0;s<5;s++){cv.beginPath();for(let x=0;x<=860;x+=5){const at=t-(860-x)/420,f=at*30,q=Math.floor(f),v=q<0?0:(ENV[q]||0)*(1-f+q)+(ENV[q+1]||0)*(f-q);
+    const y=590+Math.sin(x*.021+s*.9-t*5)*v*(46-s*5)+Math.sin(x*.006+t*.8+s)*5+(s-2)*3;x?cv.lineTo(x,y):cv.moveTo(x,y)}
+    cv.strokeStyle='#fff';cv.globalAlpha=[1,.6,.42,.3,.2][s];cv.lineWidth=s?2:4;cv.stroke()}
+  show('name',t,5.7);
+  const D='9100000204',n=D.split('').filter((_,j)=>t>=9.84+j*.33).length;$('mob').textContent='Mobile '+D.slice(0,n).replace(/^(.{5})(.+)/,'$1 $2');show('mob',t,9.6);
+  const n2=[17.9,18.3,18.7,19.05].filter(x=>t>=x).length;$('acc').textContent='Account ending '+'3388'.slice(0,n2);show('acc',t,17.7);
+  show('ok',t,20.1);show('out',t,21.9);show('line',t,25.3);show('fix',t,27.6);show('nohelp',t,33.7);
+  show('t0',t,-1,34.9);show('t1',t,35.1,44.7);show('t2',t,45,51.6);show('t3',t,51.9,54.8);show('t4',t,55);
+  $('tid').textContent='AT41628'.slice(0,Math.max(0,Math.ceil((t-54.95)/.22)));show('eta',t,58.1);
+  $('tkbg').style.clipPath=`inset(0 ${100-ease((t-54.95)/.7)*100}% 0 0)`;
+};
+seek(0);
+</script></body></html>

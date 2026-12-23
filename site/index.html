@@ -3,49 +3,222 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Call the internet support agent</title>
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#d3122a">
+<title>Call Tara, the internet support agent</title>
+<link rel="preload" href="fonts/sofia-sans-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Sofia;src:url(fonts/sofia-sans-condensed-latin-wght-normal.woff2);font-weight:1 1000;font-display:swap}
+@font-face{font-family:Instrument;src:url(fonts/instrument-sans-latin-wght-normal.woff2);font-weight:400 700;font-display:swap}
+:root{--red:#d3122a;--deep:#8f0a1b;--ink:#17110f;--soft:#625855;--line:#dcd5d2;--pad:clamp(20px,5.5vw,88px);--out:cubic-bezier(.16,1,.3,1)}
+*,:before,:after{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:18px/1.5 Instrument,"Segoe UI",sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+h1,h2{font-family:Sofia,"Arial Narrow",sans-serif;font-weight:800;letter-spacing:-.015em;line-height:.95;text-wrap:balance}
+a{color:inherit;text-underline-offset:4px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
+.hero{position:relative;min-height:100svh;background:var(--red);color:#fff;display:flex;flex-direction:column;padding:26px var(--pad) 0;overflow:hidden}
+#fibre{position:absolute;inset:0;width:100%;height:100%}
+.hero>*:not(canvas){position:relative}
+nav{display:flex;align-items:center;gap:8px 30px;flex-wrap:wrap}
+nav b{font:800 34px/1 Sofia,sans-serif;margin-right:auto}
+nav a{text-decoration:none;font-weight:500;padding:8px 0}nav a:hover{text-decoration:underline}
+h1{font-size:clamp(56px,10.4vw,152px);margin-top:clamp(36px,8vh,88px)}
+.lead{font-size:clamp(18px,1.6vw,22px);max-width:31em;margin-top:24px}
+#call{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;margin-top:32px;padding-bottom:max(150px,24vh)}
+#dial{display:flex;align-items:center;gap:14px;background:#fff;color:var(--red);border:0;border-radius:99px;padding:18px 32px 18px 26px;font:800 30px/1 Sofia,sans-serif;transition:transform .5s var(--out),background .3s,color .3s}
+#dial:hover{transform:scale(1.04)}#dial:active{transform:scale(.98)}#dial[hidden]{display:none}
+#dial svg{width:26px;height:26px;fill:currentColor}
+#dial.live{background:var(--ink);color:#fff}
+#status{max-width:22em;font-weight:500}
+
+.watch{background:var(--ink);color:#fff;padding:clamp(64px,9vw,128px) var(--pad)}
+.watch h2,.pick h2{font-size:clamp(42px,6.2vw,88px)}
+.watch>p{margin-top:18px;max-width:38em;color:#e6dedb}
+/* Keeps the whole picture and its chapters on screen at once */
+.film{max-width:max(320px,136svh)}
+video{display:block;width:100%;aspect-ratio:16/9;margin-top:36px;background:var(--red)}
+.marks{display:flex;margin-top:4px;gap:4px;list-style:none;padding:0}
+.marks li{flex:1}
+.marks button{width:100%;height:100%;text-align:left;background:#2b2220;border:0;padding:14px 16px;line-height:1.3;position:relative;overflow:hidden;transition:background .3s}
+.marks button:hover{background:#3d302d}
+.marks button:before{content:"";position:absolute;inset:0;background:var(--red);transform:scaleX(var(--p,0));transform-origin:left}
+.marks span{position:relative;display:block;font-weight:600}.marks small{position:relative;font-size:15px;font-variant-numeric:tabular-nums}
+
+.pick{padding:clamp(64px,9vw,128px) var(--pad) 90px}
+.who{display:flex;gap:4px;margin-top:40px;border:0;padding:0}
+.who label{flex:1;cursor:pointer;position:relative}
+.who input{position:absolute;opacity:0}
+.who span{display:block;height:100%;padding:18px 22px;background:#f6f1ef;transition:background .4s,color .4s}
+.who span b{display:block;font:800 40px/1 Sofia,sans-serif;margin-bottom:4px}
+.who label:hover span{background:#ece3e0}
+.who input:checked+span{background:var(--red);color:#fff}
+.who input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.say{display:grid;grid-template-columns:1.6fr 1fr;gap:24px 56px;margin-top:44px}
+.say dt{color:var(--soft)}
+.say dd{margin:4px 0 0;font:800 clamp(46px,7.4vw,108px)/1 Sofia,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{position:relative;margin-top:56px;display:grid;grid-template-columns:repeat(5,1fr)}
+.track:before,.track:after{content:"";position:absolute;left:0;top:17px;height:10px;width:calc(80% + 22px);background:var(--line)}
+.track:after{background:var(--red);width:calc(var(--n)*20% - 20% + 22px);transition:width 1.1s var(--out)}
+.track div{position:relative;z-index:1;padding:62px 14px 0 0}
+.track div:before{content:"";position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:#fff;border:10px solid var(--line);transition:border-color .4s calc(var(--i)*.13s),background .4s calc(var(--i)*.13s)}
+.track .on:before{border-color:var(--red)}.track .stop:before{background:var(--red)}
+.track b{font:800 28px/1 Sofia,sans-serif;color:var(--soft);transition:color .4s}.track .on b{color:var(--ink)}
+#ends{margin-top:26px;font-size:21px;max-width:36em;min-height:3em}
+.open{margin-top:36px;padding-top:26px;border-top:2px solid var(--line)}
+.open q{font-weight:600;margin-right:22px;display:inline-block}
+
+footer{background:var(--red);color:#fff;padding:44px var(--pad) 130px;display:flex;gap:18px 48px;flex-wrap:wrap;justify-content:space-between}
+footer p{max-width:36em}footer div{display:flex;gap:10px 28px;flex-wrap:wrap}
+
+@media(max-width:760px){
+nav a{font-size:15px;white-space:nowrap}nav b{width:100%}nav{gap:4px 0;justify-content:space-between}
+.marks{flex-wrap:wrap}.marks li{flex:1 1 40%}
+.who span{padding:14px}.who span b{font-size:30px}.who small{display:none}
+.say{grid-template-columns:1fr}
+.track{grid-template-columns:1fr;gap:0}
+.track div{padding:9px 0 9px 62px;min-height:60px}
+.track:before,.track:after{left:17px;top:10px;width:10px;height:calc(100% - 30px)}
+.track:after{width:10px;height:calc(var(--n)*60px - 50px);transition:height 1.1s var(--out)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
 </head>
 <body>
 <main>
-<h1>Internet not working? Talk to Tara.</h1>
+<section class="hero">
+<canvas id="fibre" aria-hidden="true"></canvas>
+<nav><b>Tara</b><a href="#watch">Watch a call</a><a href="#callers">Test callers</a><a href="deck.html">Pitch deck</a><a href="eval.html">Test results</a></nav>
+<h1>Internet not working? <br>Talk to Tara.</h1>
 <p class="lead">Tara is an AI voice agent. She checks your account, your area and your line, then gives you one next step. Speak English or Hindi.</p>
-<div id="call"><p id="status" role="status">Loading the call button.</p></div>
-<h2>Start with one of these</h2>
-<ol>
-<li>“No internet since morning.”</li>
-<li>“My wifi is not working.”</li>
-<li>“मेरा internet नहीं चल रहा।”</li>
-</ol>
-<h2>Test accounts</h2>
-<div class="wrap"><table>
-<tr><th>Mobile</th><th>Last 4 of account</th><th>What happens</th></tr>
-<tr><td>9100000204</td><td>3388</td><td>Line fault, then a ticket</td></tr>
-<tr><td>9100000201</td><td>4821</td><td>Area outage</td></tr>
-<tr><td>9100000202</td><td>1137</td><td>Data used up</td></tr>
-</table></div>
-<footer><p>Allow the microphone when your browser asks. Headphones help.</p><p>Student case study with a mock API and mock data. Not affiliated with or endorsed by Airtel. <a href="deck.html">Pitch deck</a></p></footer>
+<div id="call"><button id="dial" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.5 3.6.5a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.300.2 2.500.6 3.600a1 1 0 0 1-.3 1z"/></svg><span>Call Tara</span></button><p id="status" role="status">Loading the call button.</p></div>
+</section>
+
+<section class="watch" id="watch">
+<h2>Watch Tara take a real test call</h2>
+<p>Kiran's internet is down. Each detail appears as it is said, and Tara raises no ticket until she hears a clear yes.</p>
+<div class="film"><video id="film" controls playsinline preload="metadata" poster="kiran-call-poster.jpg" src="kiran-call.mp4" aria-label="One-minute test call between Kiran and Tara, with every spoken line shown on screen"></video>
+<ol class="marks" id="marks">
+<li><button type="button" data-t="0"><span>Verify the caller</span><small>0:00</small></button></li>
+<li><button type="button" data-t="21.2"><span>Check area and line</span><small>0:21</small></button></li>
+<li><button type="button" data-t="34.8"><span>Read the ticket back</span><small>0:34</small></button></li>
+<li><button type="button" data-t="44.5"><span>“Maybe” is not a yes</span><small>0:44</small></button></li>
+<li><button type="button" data-t="53.1"><span>Raise the ticket</span><small>0:53</small></button></li>
+</ol></div>
+</section>
+
+<section class="pick" id="callers">
+<h2>Now call as one of them</h2>
+<fieldset class="who" id="who" aria-label="Choose a test caller">
+<label><input type="radio" name="who" value="0" checked><span><b>Kiran</b><small>Line fault</small></span></label>
+<label><input type="radio" name="who" value="1"><span><b>Rohit</b><small>Area outage</small></span></label>
+<label><input type="radio" name="who" value="2"><span><b>Sneha</b><small>Data used up</small></span></label>
+</fieldset>
+<div aria-live="polite">
+<dl class="say"><div><dt>Mobile number to say</dt><dd id="mob">91000 00204</dd></div><div><dt>Last 4 of account</dt><dd id="acc">3388</dd></div></dl>
+<div class="track" id="track" style="--n:5"><div style="--i:0"><b>Verify</b></div><div style="--i:1"><b>Data</b></div><div style="--i:2"><b>Outage</b></div><div style="--i:3"><b>Line test</b></div><div style="--i:4"><b>Ticket</b></div></div>
+<p id="ends"></p>
+</div>
+<p class="open">Start with <q>No internet since morning.</q> <q>My wifi is not working.</q> <q lang="hi">मेरा internet नहीं चल रहा।</q></p>
+</section>
 </main>
+<footer><p>Allow the microphone when your browser asks. Headphones help.<br>Student case study with a mock API and mock data. Not affiliated with or endorsed by Airtel.</p><div><a href="deck.html">Pitch deck</a><a href="eval.html">Test results</a><a href="https://github.com/CruxEdge/airtel-support-voice-agent">GitHub</a></div></footer>
+
 <script src="config.js"></script>
 <script>
+// Call button: drives Bolna's own widget, which stays on the page for mute and hang up
+let widget;
 (function () {
-  var c = window.AGENT_CONFIG || {}, status = document.getElementById("status");
+  const c = window.AGENT_CONFIG || {}, status = document.getElementById("status"), dial = document.getElementById("dial");
   if (!c.agentId || !c.publicKey || c.agentId[0] === "<" || c.publicKey[0] === "<") {
     status.textContent = "The call button is not set up yet.";
     return;
   }
-  var w = document.createElement("bolna-widget");
+  const w = widget = document.createElement("bolna-widget");
   w.setAttribute("agent-id", c.agentId);
   w.setAttribute("public-key", c.publicKey);
   w.setAttribute("variant", "pill");
   w.setAttribute("heading", "Talk to Tara");
+  w.setAttribute("color", "#d3122a");
   document.body.appendChild(w);
-  var s = document.createElement("script");
+  const say = {
+    connecting: ["Cancel", "Connecting to Tara."],
+    active: ["End call", "You are talking to Tara. Say what is wrong with your internet."]
+  };
+  const sync = () => {
+    const p = w.getAttribute("data-phase"), s = say[p] || ["Call Tara", !p || p === "idle" ? "Free, in your browser. It uses your microphone." : "The call did not go through. Check the microphone, then try again."];
+    dial.lastElementChild.textContent = s[0]; status.textContent = s[1]; dial.classList.toggle("live", p in say);
+  };
+  const s = document.createElement("script");
   s.src = c.widgetScript;
   s.async = true;
-  s.onload = function () { status.textContent = "Use the call button on this page to start."; };
+  s.onload = function () {
+    const main = () => w.shadowRoot && w.shadowRoot.querySelector(".main");
+    if (!main()) { status.textContent = "Use the call button at the bottom right to start."; return; }
+    new MutationObserver(sync).observe(w, { attributes: true, attributeFilter: ["data-phase"] });
+    dial.onclick = () => { document.getElementById("film").pause(); main().click(); };
+    dial.hidden = false; sync();
+  };
   s.onerror = function () { status.textContent = "The call button could not load. Refresh the page or try another network."; };
   document.body.appendChild(s);
+})();
+
+// Fibre strands: they bend towards the pointer, and swell with the voice level during a live call
+(function () {
+  const cv = document.getElementById("fibre"), x = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let W, H, px = .7, py = .75, tx = px, ty = py, lv = 0, on = true, raf = 0;
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); if (still) draw(4000); };
+  function draw(ms) {
+    const t = ms / 1000, N = W < 700 ? 13 : 22;
+    px += (tx - px) * .05; py += (ty - py) * .05;
+    const live = widget ? +widget.style.getPropertyValue("--bw-level") || 0 : 0; lv += (live - lv) * .2;
+    x.clearRect(0, 0, W, H); x.lineCap = "round";
+    const at = (i, u) => {
+      const k = i / (N - 1) - .5, open = .12 + Math.pow(u, 1.7) * 1.5;
+      const near = Math.exp(-Math.pow((u - px) * 3.2, 2));
+      return H * (.95 - u * .4) + k * H * .5 * open + Math.sin(u * 5 + t * .55 + i * .23) * H * .035 * (1 + lv * 3) + (py - .75) * H * .3 * near;
+    };
+    for (let i = 0; i < N; i++) {
+      x.beginPath();
+      for (let s = 0; s <= 48; s++) { const u = s / 48; s ? x.lineTo(u * W, at(i, u)) : x.moveTo(0, at(i, 0)); }
+      x.strokeStyle = i % 3 ? "#8f0a1b" : "#f0566a"; x.lineWidth = i % 3 ? 3 : 1.5; x.globalAlpha = .75; x.stroke();
+      // A pulse of light travelling down the strand
+      const h = (t * (.10 + (i * 7 % 5) * .018) + i * .381) % 1.25;
+      x.beginPath();
+      for (let s = 0; s <= 10; s++) { const u = h - .13 + s * .013; s ? x.lineTo(u * W, at(i, u < 0 ? 0 : u)) : x.moveTo(u * W, at(i, u < 0 ? 0 : u)); }
+      x.strokeStyle = "#fff"; x.globalAlpha = .9; x.lineWidth = 2.5; x.stroke();
+    }
+    x.globalAlpha = 1;
+  }
+  const loop = ms => { draw(ms); raf = on ? requestAnimationFrame(loop) : 0; };
+  addEventListener("resize", size); size();
+  if (still) return;
+  cv.parentElement.addEventListener("pointermove", e => { tx = e.clientX / W; ty = (e.clientY + scrollY) / H; });
+  new IntersectionObserver(e => { on = e[0].isIntersecting; if (on && !raf) raf = requestAnimationFrame(loop); }).observe(cv);
+})();
+
+// Video chapters
+(function () {
+  const v = document.getElementById("film"), b = [...document.querySelectorAll("#marks button")], T = b.map(e => +e.dataset.t);
+  b.forEach((e, i) => e.onclick = () => { v.currentTime = T[i]; v.play(); });
+  v.ontimeupdate = () => b.forEach((e, i) => e.style.setProperty("--p", Math.max(0, Math.min(1, (v.currentTime - T[i]) / ((T[i + 1] || v.duration) - T[i])))));
+})();
+
+// Test callers: the line shows where Tara stops
+(function () {
+  const C = [
+    ["91000 00204", "3388", 5, "Tara finds a line fault and suggests one fix. If it does not help, she reads a ticket back and waits for your yes."],
+    ["91000 00201", "4821", 3, "Tara finds an area outage, tells you the cause and the fix time, and stops there."],
+    ["91000 00202", "1137", 2, "Tara sees the plan's data is used up, says when the plan ends, and offers a person."]
+  ], $ = id => document.getElementById(id);
+  const set = i => {
+    const [m, a, n, e] = C[i]; $("mob").textContent = m; $("acc").textContent = a; $("ends").textContent = e;
+    $("track").style.setProperty("--n", n);
+    [...$("track").children].forEach((d, j) => { d.className = (j < n ? "on" : "") + (j === n - 1 ? " stop" : ""); });
+  };
+  $("who").onchange = e => set(+e.target.value);
+  set(+document.querySelector("#who input:checked").value);
 })();
 </script>
 </body>
