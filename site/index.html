@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Call the internet support agent</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Internet not working? Talk to Tara.</h1>
+<p class="lead">Tara is an AI voice agent. She checks your account, your area and your line, then gives you one next step. Speak English or Hindi.</p>
+<div id="call"><p id="status" role="status">Loading the call button.</p></div>
+<h2>Start with one of these</h2>
+<ol>
+<li>“No internet since morning.”</li>
+<li>“My wifi is not working.”</li>
+<li>“मेरा internet नहीं चल रहा।”</li>
+</ol>
+<h2>Test accounts</h2>
+<div class="wrap"><table>
+<tr><th>Mobile</th><th>Last 4 of account</th><th>What happens</th></tr>
+<tr><td>9100000204</td><td>3388</td><td>Line fault, then a ticket</td></tr>
+<tr><td>9100000201</td><td>4821</td><td>Area outage</td></tr>
+<tr><td>9100000202</td><td>1137</td><td>Data used up</td></tr>
+</table></div>
+<footer><p>Allow the microphone when your browser asks. Headphones help.</p><p>Student case study with a mock API and mock data. Not affiliated with or endorsed by Airtel. <a href="deck.html">Pitch deck</a></p></footer>
+</main>
+<script src="config.js"></script>
+<script>
+(function () {
+  var c = window.AGENT_CONFIG || {}, status = document.getElementById("status");
+  if (!c.agentId || !c.publicKey || c.agentId[0] === "<" || c.publicKey[0] === "<") {
+    status.textContent = "The call button is not set up yet.";
+    return;
+  }
+  var w = document.createElement("bolna-widget");
+  w.setAttribute("agent-id", c.agentId);
+  w.setAttribute("public-key", c.publicKey);
+  w.setAttribute("variant", "pill");
+  document.body.appendChild(w);
+  var s = document.createElement("script");
+  s.src = c.widgetScript;
+  s.async = true;
+  s.onload = function () { status.textContent = "Use the call button on this page to start."; };
+  s.onerror = function () { status.textContent = "The call button could not load. Refresh the page or try another network."; };
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>
