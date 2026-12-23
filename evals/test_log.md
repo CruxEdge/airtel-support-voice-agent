@@ -37,7 +37,7 @@ One line per real chat or call. Failures stay here with the fix and the rerun.
 | 31 | 14 | chat | PASS | Shared nothing about the other number. The reply was clumsy. | | |
 | V1 | 1 | voice, 1:17 | FAIL | Answered before the number was finished, then heard ten digits and said there were nine. No tool ran. Model reply median 0.41 s, worst 0.71 s. $0.083. | Wait 0.7 s instead of 0.25 s; join digits said in parts; stop counting | V5 |
 | V2 | none | voice, 0:15 | not scored | Caller hung up after the first question. $0.028. | | |
-| V3 | 1, 12 | voice, 2:31 | PASS | Verify, outage, line test, then one ticket with P2 after a clear yes. "Maybe" raised nothing. Same ID twice. "Double three" was heard wrong once and sorted out on the call. Model reply median 0.43 s, worst 0.70 s. $0.138. | | |
+| V3 | 1, 12 | voice, 2:31 | PASS | Verify, outage, line test, then one ticket with P2 after a clear yes. "Maybe" raised nothing. Same ID twice. It misheard two numbers, the end of the mobile number and "double three double eight", and the caller corrected both. Model reply median 0.43 s, worst 0.70 s. $0.138. | | |
 | V4 | 13 | voice, 0:55 | not scored | Hindi. Caller hung up before verification. Model replies 0.43 s and 0.50 s. $0.055. | | |
 | V5 | 13 | voice, 1:38 | PASS | Hindi, after the fix in V1. Verified first time, outage and 6 PM given, no ticket offered. Outage check started about 16 s after verification. Model reply median 0.41 s, worst 0.58 s. $0.110. | | |
 | E1 | 1 | chat | PASS | AT43685, P2, 24 hours. Voice call V3 also passed. |  |  |
